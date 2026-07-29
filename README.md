@@ -2,7 +2,7 @@
 
 A personal portfolio website built with **Next.js**, **TypeScript**, and **Tailwind CSS v4**. Designed and developed by **me**. I'm an SDET & Automation Engineer with 2 years of experience building test automation frameworks, REST API test suites, and delivering E2E quality for banking platforms.
 
-🌐 **Live:** [https://example.com](https://example.com) *(update with production URL)*
+🌐 **Live:** [https://aftab-nadaf-portfolio-8dxx.vercel.app](https://aftab-nadaf-portfolio-8dxx.vercel.app)
 
 ---
 

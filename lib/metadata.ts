@@ -4,13 +4,13 @@ export const siteConfig = {
   name: "Aftab Nadaf",
   description:
     "Aftab Nadaf — SDET & Automation Engineer with 2 years of experience building Selenium-Python frameworks, automating REST API test suites, and delivering E2E quality for banking platforms. Cut regression time 60% via parallel execution.",
-  url: "https://example.com",
+  url: "https://aftab-nadaf-portfolio-8dxx.vercel.app",
   ogImage: "/og-image.png",
   creator: "Aftab Nadaf",
   authors: [
     {
       name: "Aftab Nadaf",
-      url: "https://example.com",
+      url: "https://aftab-nadaf-portfolio-8dxx.vercel.app",
     },
   ],
   keywords: [
