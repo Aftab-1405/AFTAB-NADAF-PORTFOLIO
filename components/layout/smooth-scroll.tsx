@@ -14,11 +14,7 @@ const LENIS_OPTIONS = {
   touchMultiplier: 2,
 };
 
-export function SmoothScroll({
-  children,
-}: {
-  children: ReactNode;
-}): ReactNode {
+export function SmoothScroll({ children }: { children: ReactNode }): ReactNode {
   useEffect(() => {
     if (!features.smoothScroll) return;
 
@@ -30,12 +26,14 @@ export function SmoothScroll({
 
     const lenis = new Lenis(LENIS_OPTIONS);
 
+    let rafId = 0;
+
     function raf(time: number): void {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
 
-    const rafId = requestAnimationFrame(raf);
+    rafId = requestAnimationFrame(raf);
 
     function handleAnchorClick(e: MouseEvent): void {
       const target = e.target as HTMLElement;

@@ -1,6 +1,6 @@
 # Aftab Nadaf — Portfolio
 
-A personal portfolio website built with **Next.js**, **TypeScript**, and **Tailwind CSS v4**. Designed and developed by **me**. I'm an SDET & Automation Engineer with 2 years of experience building test automation frameworks, REST API test suites, and delivering E2E quality for banking platforms.
+A personal portfolio website built with **Next.js**, **TypeScript**, and **Tailwind CSS v4**. Designed and developed by **me**. I'm an Associate Consultant at NuSummit Cybersecurity with 2 years of experience building test automation frameworks, REST API test suites, and delivering E2E quality for banking platforms.
 
 🌐 **Live:** [https://aftab-nadaf-portfolio-8dxx.vercel.app](https://aftab-nadaf-portfolio-8dxx.vercel.app)
 
@@ -10,7 +10,7 @@ A personal portfolio website built with **Next.js**, **TypeScript**, and **Tailw
 
 This portfolio showcases my:
 
-- **Professional experience** at **Quality Kiosk Technologies** and **CodeMind Technologies**
+- **Professional experience** at **NuSummit Cybersecurity**, **Quality Kiosk Technologies**, and **CodeMind Technologies**
 - **Projects** spanning Selenium-Python automation frameworks, AI agents, and backend APIs
 - **Skills** in SDET tooling: Selenium, Playwright, pytest, Postman, REST API testing, and more
 - **Tech stack**: Selenium, Python, Pytest, Playwright, Java, Postman, Git, Jira, SQL, and AI-native tools (Claude Code, Cursor, Codex)
@@ -24,10 +24,8 @@ This portfolio showcases my:
 | Framework     | Next.js 16+ (App Router)                                         |
 | Language      | TypeScript (strict mode)                                         |
 | Styling       | Tailwind CSS v4 (token-driven, class-based dark mode)            |
-| Animations    | motion/react (Motion v12) with`prefers-reduced-motion` support |
-| Physics       | Matter.js (dynamic-imported, powers the Stack section)           |
+| Animations    | Native CSS transitions and keyframes with reduced-motion support |
 | Smooth Scroll | Lenis v1                                                         |
-| WebGL         | OGL v1 (raw, no Three.js)                                        |
 | Theme         | next-themes with view-transition reveal                          |
 | Icons         | lucide-react                                                     |
 | Fonts         | Geist Sans, Geist Mono, Fraunces (Google Fonts)                  |
@@ -37,57 +35,54 @@ This portfolio showcases my:
 ## Features
 
 - ✅ **Next.js 16+** with App Router and TypeScript strict mode
-- ✅ **Tailwind CSS v4** with a strict black-and-white token-driven design system
+- ✅ **Tailwind CSS v4** with a token-driven editorial design system and blue accent
 - ✅ **Dark Mode** via next-themes with a smooth circular view-transition reveal animation
-- ✅ **WebGL Flow Shader** — raw OGL, aspect-correct circular fade baked into the fragment shader, theme-aware background sync via `MutationObserver`
 - ✅ **Lenis Smooth Scroll** with anchor-link integration on a single rAF loop
-- ✅ **Portrait Morph** — magnetic cursor follow with spring physics on the hero portrait
-- ✅ **Animated Pill Nav** — spring-animated active indicator, hydration-safe theme toggle
-- ✅ **Matter.js Stack Section** — physics-driven, drag-interactive tech chip gravity simulation
-- ✅ **Projects Grid** — masonry-style cards with hover lift and image zoom
-- ✅ **Contact Button** — hover-to-reveal email with single-click clipboard copy
-- ✅ **Polaroid Strip** — tilted polaroid cards with magnetic pointer follow on hover
-- ✅ **Expandable Experience Timeline** — fade-mask collapse with animated expand/collapse
+- ✅ **Animated Pill Nav** — CSS-animated active indicator, hydration-safe theme toggle
+- ✅ **Outcome-led Hero** — role availability, measurable impact, and optimized portrait
+- ✅ **Projects Grid** — featured automation case study with structured proof points
+- ✅ **Categorized Toolkit** — skills grouped by how they are used in delivery
+- ✅ **Direct Contact CTA** — predictable email action with résumé and social links
+- ✅ **Experience Timeline** — grouped roles with local, theme-aware company logos
 - ✅ **Site Frame** — fixed top/left/right rails with rounded inner corner cutouts (desktop only)
 - ✅ **SEO Ready** — metadata, Open Graph, Twitter cards, dynamic sitemap, robots.txt
 - ✅ **Accessibility** — skip links, visible focus rings, ARIA labels, `prefers-reduced-motion` guards
-- ✅ **PWA Manifest** — `site.webmanifest` included in `/public`
+- ✅ **PWA Manifest** — valid SVG app icon and repaired metadata references
+- ✅ **Social Preview** — generated Open Graph image at build time
 - ✅ **Edge Compatible** — no Node-only APIs
 
 ---
 
 ## Pages & Sections
 
-| Route         | Description                                                                      |
-| ------------- | -------------------------------------------------------------------------------- |
-| `/`         | Hero, Projects preview (4 cards), Contact Card                                   |
-| `/projects` | Full projects grid (5 cards) with headline                                       |
-| `/about`    | Polaroid strip, bio, Experience timeline, Education, Skills, Stack, Contact Card |
+| Route       | Description                                                                |
+| ----------- | -------------------------------------------------------------------------- |
+| `/`         | Outcome-led hero, Projects preview (3 cards), Contact Card                 |
+| `/projects` | Full projects grid (5 cards) with headline                                 |
+| `/about`    | Professional story, outcomes, Experience, Capabilities, Toolkit, Education |
 
 ### Section Breakdown
 
-- **Nav** — Fixed floating pill nav with spring-animated active indicator and theme toggle
-- **Hero** — Two-line headline, portrait with magnetic follow, Contact + Resume CTAs
-- **Projects** — Masonry grid of project cards linking to GitHub repos
-- **About / Polaroid Strip** — Six tilted polaroid cards with magnetic pointer-follow animation
-- **About / Bio** — Personal introduction and professional summary
-- **About / Experience** — Expandable company timeline (Quality Kiosk, CodeMind)
+- **Nav** — Fixed floating pill nav with animated active indicator and theme toggle
+- **Hero** — Outcome-led headline, optimized portrait, proof metrics, and clear CTAs
+- **Projects** — Intentional grid with a featured automation case study and evidence points
+- **About / Bio** — Professional introduction, banking context, and measurable outcomes
+- **About / Experience** — Grouped company timeline (NuSummit Cybersecurity, Quality Kiosk, CodeMind)
 - **About / Education** — Shivaji University, Kolhapur — B.Tech CSE (CGPA: 8.30)
-- **About / Skills** — Tag cloud of SDET skills
-- **About / Stack** — Physics-driven, draggable tech chip grid (Matter.js)
-- **Contact Card** — Shader-backed contact section with copy-email button and social links
+- **About / Skills** — Core SDET capabilities and categorized technical toolkit
+- **Contact Card** — Recruiter-focused email, résumé, and social links
 
 ---
 
 ## Projects Showcased
 
-| Project                             | Stack                                                                                                         | Description                                                                                    |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| **NopCommerce Automation**    | Selenium, pytest, Python, POM, X-Dist                                                                         | POM-structured UI automation framework with Excel DDT, screenshot-on-failure, and HTML reports |
+| Project                       | Stack                                                                                                        | Description                                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| **NopCommerce Automation**    | Selenium, pytest, Python, POM, X-Dist                                                                        | POM-structured UI automation framework with Excel DDT, screenshot-on-failure, and HTML reports |
 | **Moonlit AI Agent**          | Python, LangGraph, FastAPI, ReactJS, Redis Stack, Qdrant, Firestore Authentication, Firebase, Amazon Bedrock | Agentic AI that queries relational databases in plain English using ReAct planning             |
 | **DEMN Backend**              | Python, Flask, Celery, OCR, Gemini Multimodal                                                                | Social media backend with AI-powered fact-checking and content moderation pipeline             |
-| **Journal Management System** | Java, Spring Boot, Spring Security, MongoDB                                                                 | Secure REST API with BCrypt auth, role-based access control, and per-user data isolation       |
-| **Employee Payroll System**   | Java, OOPs                                                                                                    | Console-based OOP payroll manager modeling full-time and part-time employees                   |
+| **Journal Management System** | Java, Spring Boot, Spring Security, MongoDB                                                                  | Secure REST API with BCrypt auth, role-based access control, and per-user data isolation       |
+| **Employee Payroll System**   | Java, OOPs                                                                                                   | Console-based OOP payroll manager modeling full-time and part-time employees                   |
 
 ---
 
@@ -96,22 +91,18 @@ This portfolio showcases my:
 ### Prerequisites
 
 - Node.js 18+
-- npm, pnpm, or yarn
+- npm
 
 ### Install dependencies
 
 ```bash
 npm install
-# or
-pnpm install
 ```
 
 ### Run development server
 
 ```bash
 npm run dev
-# or
-pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
@@ -120,8 +111,8 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Scripts
 
-| Command                  | Description                               |
-| ------------------------ | ----------------------------------------- |
+| Command                | Description                               |
+| ---------------------- | ----------------------------------------- |
 | `npm run dev`          | Start development server                  |
 | `npm run build`        | Build for production                      |
 | `npm run start`        | Start production server                   |
@@ -139,55 +130,50 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 aftab-nadaf-portfolio/
 ├── app/
 │   ├── about/
-│   │   └── page.tsx                   # About route (polaroid, bio, experience, education, skills, stack)
+│   │   └── page.tsx                   # About route (story, outcomes, experience, skills, education)
 │   ├── projects/
+│   │   ├── nopcommerce-automation/
+│   │   │   └── page.tsx               # Featured automation case study
 │   │   └── page.tsx                   # Projects route (full 5-card grid)
 │   ├── globals.css                    # Design tokens, site-frame, project-card styles
 │   ├── layout.tsx                     # Root layout (fonts, providers, nav, backdrop, site-frame)
 │   ├── page.tsx                       # Home page (hero, projects preview, contact)
 │   ├── robots.ts                      # Dynamic robots.txt
 │   ├── sitemap.ts                     # Dynamic XML sitemap
+│   ├── opengraph-image.tsx            # Generated social preview image
 │   ├── icon.svg                       # Favicon (SVG)
-│   ├── apple-icon.svg                 # Apple touch icon
+│   ├── apple-icon.png                 # Apple touch icon
 │   └── favicon.ico                    # Favicon (ICO)
 ├── components/
 │   ├── about/
 │   │   ├── education.tsx              # Education list with logo squares (Shivaji University)
-│   │   ├── experience.tsx             # Expandable timeline with fade-mask collapse
-│   │   ├── polaroid-strip.tsx         # Tilted polaroid cards with magnetic pointer follow
-│   │   ├── skills.tsx                 # SDET skills tag cloud
-│   │   └── stack.tsx                  # Matter.js physics-driven tech chip simulation
+│   │   ├── experience.tsx             # Grouped professional experience timeline
+│   │   ├── skills.tsx                 # Core SDET capability cards
+│   │   └── stack.tsx                  # Categorized technical toolkit
 │   ├── contact/
-│   │   ├── contact-button.tsx         # Hover-to-reveal + click-to-copy email button
-│   │   ├── contact-card.tsx           # Shader-backed contact card with social icons
-│   │   └── contact-card-ctas.tsx      # Contact + See Projects CTAs
+│   │   ├── contact-button.tsx         # Direct email CTA
+│   │   ├── contact-card.tsx           # Recruiter-focused contact card and social icons
+│   │   └── contact-card-ctas.tsx      # Email + résumé CTAs
 │   ├── hero/
 │   │   ├── hero.tsx                   # Hero section layout and copy
-│   │   ├── hero-ctas.tsx              # Contact + Resume CTAs with spring layout animation
-│   │   └── portrait-morph.tsx         # Portrait with magnetic spring cursor follow
+│   │   └── hero-ctas.tsx              # Projects + email + résumé CTAs
 │   ├── layout/
-│   │   ├── nav.tsx                    # Floating pill nav with spring-animated active indicator
-│   │   ├── page-backdrop.tsx          # Site-wide WebGL flow shader backdrop
+│   │   ├── nav.tsx                    # Floating pill nav with CSS-animated active indicator
+│   │   ├── page-backdrop.tsx          # Lightweight technical-grid backdrop
 │   │   ├── providers.tsx              # ThemeProvider + Lenis smooth-scroll providers
 │   │   ├── skip-to-content.tsx        # Keyboard accessibility skip link
 │   │   └── smooth-scroll.tsx          # Lenis smooth-scroll wrapper component
 │   ├── projects/
-│   │   └── projects.tsx               # Projects masonry grid and ProjectCard component
-│   ├── shaders/
-│   │   └── shader-flow.tsx            # WebGL flow shader (raw OGL, no Three.js)
-│   └── ui/
-│       ├── dotted-pattern.tsx         # Shared SVG dotted texture primitive
-│       └── motion-primitives.tsx      # FadeIn + ScaleUnblur entrance animation helpers
+│   │   └── projects.tsx               # Featured project grid and ProjectCard component
 ├── lib/
 │   ├── config.ts                      # Feature flags (e.g. smoothScroll)
-│   ├── metadata.ts                    # siteConfig, baseMetadata, createMetadata()
-│   └── motion.tsx                     # Shared motion components and hooks
+│   └── metadata.ts                    # siteConfig, baseMetadata, createMetadata()
 ├── public/
 │   ├── images/
 │   │   ├── avatar/
-│   │   │   └── aftab-nadaf.png        # Hero portrait
+│   │   │   └── aftab-nadaf-portrait.webp # Optimized hero portrait
 │   │   ├── companies/
-│   │   │   ├── quality_kiosk_logo.svg
+│   │   │   ├── quality_kiosk_logo.png
 │   │   │   ├── code_mind_technologies.png
 │   │   │   ├── code_mind_technologies_dark.png
 │   │   │   ├── shivaji_university_logo.png
@@ -197,17 +183,16 @@ aftab-nadaf-portfolio/
 │   │   │   ├── java.svg
 │   │   │   ├── linkedin.svg
 │   │   │   ├── openai.svg
-│   │   │   ├── playwright.svg
-│   │   │   └── x.svg
+│   │   │   └── playwright.svg
 │   │   └── projects/
-│   │       ├── pytest-selenium-pom-project.png
-│   │       ├── moonlit-ai-agent-project.png
-│   │       ├── demn-back-end-project.png
-│   │       ├── journal-management-system-project.png
-│   │       └── employee-payroll-management-system-project.png
+│   │       ├── pytest-selenium-pom-project.webp
+│   │       ├── moonlit-ai-agent-project.webp
+│   │       ├── demn-back-end-project.webp
+│   │       ├── journal-management-system-project.webp
+│   │       └── employee-payroll-management-system-project.webp
 │   └── site.webmanifest               # PWA manifest
-├── next.config.ts                     # Next.js config (source maps disabled for prod)
 ├── package.json
+├── package-lock.json                  # Canonical npm lockfile
 ├── tsconfig.json
 ├── eslint.config.mjs
 ├── .prettierrc
@@ -229,13 +214,7 @@ Edit [`lib/metadata.ts`](lib/metadata.ts):
 
 ### 2. Replace Portrait
 
-Swap [`public/images/avatar/aftab-nadaf.png`](public/images/avatar/aftab-nadaf.png) with your own portrait. The image is rendered square (`aspect-square`) inside a rounded card. Recommended size: **800×800px** or larger.
-
-Update the image path in [`components/hero/hero.tsx`](components/hero/hero.tsx):
-
-```tsx
-const PORTRAIT_SRC = "/images/avatar/your-portrait.png";
-```
+Swap [`public/images/avatar/aftab-nadaf-portrait.webp`](public/images/avatar/aftab-nadaf-portrait.webp) with your own portrait. The image is rendered at a **4:5** ratio inside a rounded frame. Use an optimized WebP or AVIF image.
 
 ### 3. Update Hero Copy
 
@@ -253,40 +232,42 @@ Edit the `ENTRIES` array in [`components/about/experience.tsx`](components/about
 ```ts
 {
   company: string;      // Company display name
-  role: string;         // Job title
-  period: string;       // e.g. "Mar 2025 – Feb 2026"
+  roles: {              // One or more roles at the company
+    role: string;
+    period: string;     // e.g. "Mar 2025 – Feb 2026"
+  }[];
   logoSrc?: string;     // Path to local logo in /public
+  logoText?: string;    // Short text fallback when no logo asset is available
   logoDarkSrc?: string; // Optional dark-mode variant logo
   logoBg?: string;      // Optional background color for logo box
-  slug?: string;        // SimpleIcons CDN slug (fallback if no logoSrc)
 }
 ```
 
-Consecutive entries with the same `company` name are automatically grouped into a single card with a vertical role timeline.
+Each company renders as one card, and multiple roles appear as a vertical timeline.
 
 ### 6. Update Education
 
-Edit the `ENTRIES` array in [`components/about/education.tsx`](components/about/education.tsx). Same logo-handling pattern as experience.
+Edit the `ENTRIES` array in [`components/about/education.tsx`](components/about/education.tsx). Each education entry uses a required local logo and can provide an optional dark-mode variant.
 
 ### 7. Update Skills
 
-Edit the `SKILLS` array in [`components/about/skills.tsx`](components/about/skills.tsx) — it's a simple `string[]`.
+Edit the `RESPONSIBILITIES` array in [`components/about/skills.tsx`](components/about/skills.tsx). Each capability has a title and a short evidence-focused description.
 
-### 8. Update Stack (Tech Chips)
+### 8. Update the Technical Toolkit
 
-Edit the `CHIPS` array in [`components/about/stack.tsx`](components/about/stack.tsx). Each chip takes:
+Edit the `GROUPS` array in [`components/about/stack.tsx`](components/about/stack.tsx). Each group takes:
 
 ```ts
 {
-  label: string;    // Display name
-  slug: string;     // SimpleIcons CDN slug (used as fallback icon)
-  bg: string;       // Brand background color (hex)
-  fg: string;       // Text/icon foreground color
-  iconUrl?: string; // Path to local icon in /public/images/icons (overrides CDN)
+  title: string;
+  description: string;
+  tools: {
+    label: string;
+    icon: string;
+  }
+  [];
 }
 ```
-
-Matter.js is dynamic-imported, so the physics engine is only loaded when the Stack section is in view.
 
 ### 9. Update Projects
 
@@ -294,18 +275,21 @@ Edit the `PROJECTS` array in [`components/projects/projects.tsx`](components/pro
 
 ```ts
 {
-  id: string;          // Unique ID (used as React key + URL slug)
-  icon: LucideIcon;    // Fallback icon shown when no image
-  iconLabel: string;   // Card header label
-  title: string;       // Card headline
-  description: string; // Card body copy
-  meta: string;        // e.g. "Test Automation Framework, Jul 2026"
-  link: string;        // External link (GitHub, live demo, etc.)
-  image?: string;      // Path to project screenshot in /public/images/projects/
+  id: string;
+  name: string;
+  category: string;
+  headline: string;
+  description: string;
+  date: string;
+  link: string;
+  caseStudy?: string;
+  image: string;
+  stack: string[];
+  proof: string[];
 }
 ```
 
-The home page shows the first 4 projects; `/projects` shows all.
+The home page shows the first 3 projects, with the first project featured; `/projects` shows all.
 
 ### 10. Add a New Route
 
@@ -333,17 +317,17 @@ Then add the route to `NAV_ITEMS` in [`components/layout/nav.tsx`](components/la
 
 ### Colors
 
-The palette is a strict black-and-white design — no accent hues:
+The palette uses an editorial monochrome base with a focused blue accent:
 
-| Token                  | Light       | Dark        | Usage                                 |
-| ---------------------- | ----------- | ----------- | ------------------------------------- |
-| `--background`       | `#ffffff` | `#0a0a0a` | Page background                       |
-| `--foreground`       | `#0a0a0a` | `#fafafa` | Body text and primary UI              |
-| `--muted`            | `#f5f5f5` | `#171717` | Subtle surfaces                       |
-| `--muted-foreground` | `#737373` | `#a3a3a3` | Secondary text                        |
-| `--border`           | `#e5e5e5` | `#262626` | Hairlines and dividers                |
-| `--ring`             | `#0066ff` | `#3b82f6` | Focus rings                           |
-| `--frame`            | `#ffffff` | `#0a0a0a` | Site-frame rails (matches background) |
+| Token           | Light     | Dark      | Usage                                 |
+| --------------- | --------- | --------- | ------------------------------------- |
+| `--background`  | `#ffffff` | `#0a0a0a` | Page background                       |
+| `--foreground`  | `#0a0a0a` | `#fafafa` | Body text and primary UI              |
+| `--muted`       | `#f5f5f5` | `#171717` | Subtle surfaces                       |
+| `--ring`        | `#0066ff` | `#3b82f6` | Focus rings                           |
+| `--accent`      | `#1463ff` | `#6ea1ff` | Metrics, status, labels, hover states |
+| `--accent-soft` | `#eaf1ff` | `#101d35` | Quiet accent surfaces                 |
+| `--frame`       | `#ffffff` | `#0a0a0a` | Site-frame rails (matches background) |
 
 ### Typography
 
@@ -355,37 +339,10 @@ The palette is a strict black-and-white design — no accent hues:
 
 ### Layout Conventions
 
-- **Max content width:** `max-w-275` (≈ 68.75rem) for full-width sections, `max-w-160` (≈ 40rem) for the about bio
+- **Max content width:** `max-w-275` (≈ 68.75rem) for full-width sections and `max-w-225` for detailed About content
 - **Site frame:** Fixed 10px top + left + right rails with SVG corner cutouts (hidden on screens < 850px)
 - **Card hovers:** Single resting + single hover shadow tier with `-translate-y-1` lift at 400ms cubic ease
-- **No `backdrop-blur`** (except the experience fade-mask collapse)
 - All interactive elements use `cursor: pointer`
-
----
-
-## WebGL Shader Details
-
-The `ShaderFlow` component ([`components/shaders/shader-flow.tsx`](components/shaders/shader-flow.tsx)) is used by both the **page backdrop** and the **contact card**. Key configurable props:
-
-| Prop              | Default | Description                          |
-| ----------------- | ------- | ------------------------------------ |
-| `colorLowA`     | —      | Low-end palette stop (linear RGB)    |
-| `colorHighA`    | —      | High-end palette stop (linear RGB)   |
-| `flowSpeed`     | —      | `[x, y]` flow vector               |
-| `iterations`    | —      | Domain-warp iteration count (max 24) |
-| `scale`         | —      | Domain scale                         |
-| `brightness`    | —      | Output multiplier                    |
-| `fadeCx/fadeCy` | —      | Elliptical fade center coordinates   |
-| `fadeRx/fadeRy` | —      | Elliptical fade radii                |
-
-Shader behavior:
-
-- Caps DPR at `min(devicePixelRatio, 1.25)` to bound shading cost on retina displays
-- Sizes to host via `ResizeObserver`
-- Pauses via `IntersectionObserver` when offscreen and on `visibilitychange`
-- Uses `highp` precision; single opaque draw (no CSS mask layers)
-- Reads `--background` CSS variable via `MutationObserver` on `<html>` for theme-aware sync
-- Cleans up WebGL context on unmount via `WEBGL_lose_context`
 
 ---
 
@@ -393,9 +350,9 @@ Shader behavior:
 
 - Skip-to-content link (keyboard first entry point)
 - Visible focus rings on all interactive elements (`:focus-visible` via `.focus-ring`)
-- ARIA labels on the theme toggle, social links, contact button, and stack reset button
+- ARIA labels on the theme toggle, social links, project cards, and toolkit groups
 - `prefers-reduced-motion` guards on the theme view-transition and all CSS animations
-- Shaders pause when offscreen and on tab hide
+- Primary content renders visibly on the server and never depends on animation or hydration
 - Single `<h1>` per page, proper heading hierarchy
 - `aria-current="page"` on the active nav link
 
@@ -403,23 +360,19 @@ Shader behavior:
 
 ## Performance
 
-- WebGL context cleanup on unmount via `WEBGL_lose_context`
-- Single mount-once shader effect; uniforms updated via refs without re-renders
-- Shaders pause when offscreen (`IntersectionObserver`) and on tab hide (`visibilitychange`)
-- DPR capped at 1.25 to bound GPU cost on retina displays
-- Page-backdrop fade baked into the fragment shader (single opaque draw, no mask layers)
-- Matter.js dynamically imported inside the Stack section only
+- Project and portrait artwork is served as optimized WebP through `next/image`
+- Static CSS gradients replace continuous full-page WebGL rendering
+- Primary content is server-rendered without opacity-gated entrance animations
 - Lenis smooth scroll runs on a single shared rAF loop
-- `productionBrowserSourceMaps: false` in `next.config.ts`
 - Edge-compatible runtime — no Node-only APIs
 
 ---
 
 ## Contact
 
-| Channel  | Link                                                                                              |
-| -------- | ------------------------------------------------------------------------------------------------- |
-| Email    | an713374@gmail.com                                                                                |
+| Channel  | Link                                                                                               |
+| -------- | -------------------------------------------------------------------------------------------------- |
+| Email    | an713374@gmail.com                                                                                 |
 | LinkedIn | [linkedin.com/in/aftab-nadaf](https://www.linkedin.com/in/aftab-nadaf/)                            |
 | GitHub   | [github.com/Aftab-1405](https://github.com/Aftab-1405)                                             |
 | Resume   | [Google Drive](https://drive.google.com/file/d/1cbebScFYSpSBmhGS9FKq87mkUKdldysm/view?usp=sharing) |

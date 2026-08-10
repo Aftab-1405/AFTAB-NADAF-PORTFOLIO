@@ -1,73 +1,77 @@
-import { Mail } from "lucide-react";
-import Image from "next/image";
+import { Github, Linkedin, Mail, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { ContactCardCtas } from "./contact-card-ctas";
 import { EMAIL } from "./contact-button";
-import { FadeIn } from "@/components/ui/motion-primitives";
-import { ShaderFlow } from "../shaders/shader-flow";
-
-const CARD_FADE_MASK =
-  "radial-gradient(ellipse 90% 110% at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 40%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0.4) 90%, rgba(0,0,0,0.15) 100%)";
 
 export function ContactCard(): ReactNode {
   return (
     <section className="mx-auto my-12 w-full max-w-275 px-6 sm:my-20 sm:px-10">
-      <FadeIn>
-        <div className="relative w-full overflow-hidden rounded-4xl border border-foreground/8 bg-background p-1.5 shadow-sm">
-          <div className="relative w-full overflow-hidden rounded-[1.6rem]">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-45 dark:opacity-25"
-              style={{
-                WebkitMaskImage: CARD_FADE_MASK,
-                maskImage: CARD_FADE_MASK,
-              }}
-            >
-              <ShaderFlow scale={3} brightness={3}/>
+      <div className="border-foreground/8 bg-foreground text-background relative w-full overflow-hidden rounded-4xl border p-1.5 shadow-sm">
+        <div className="relative w-full overflow-hidden rounded-[1.6rem]">
+          <div
+            aria-hidden="true"
+            className="bg-accent/35 absolute -top-32 -right-20 h-96 w-96 rounded-full blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="technical-grid absolute inset-0 opacity-20 invert"
+          />
+
+          <div className="relative grid gap-8 p-6 sm:gap-10 sm:p-8 md:grid-cols-[1.2fr_0.8fr] md:items-stretch md:gap-8 md:p-9">
+            <div className="flex flex-col items-start gap-5">
+              <p className="text-inverse-accent font-mono text-[12px] font-semibold tracking-[0.18em] uppercase">
+                Have a quality challenge?
+              </p>
+              <h2 className="text-background max-w-[11ch] font-serif text-[2.75rem] leading-[1] font-medium tracking-tight sm:text-[3.5rem] lg:text-[4rem]">
+                Let&rsquo;s make the next release safer.
+              </h2>
+              <p className="text-background/65 mb-4 max-w-[39ch] text-[17px] leading-[1.55] tracking-tight sm:text-[19px]">
+                I&rsquo;m always open to automation challenges and conversations
+                with teams that care about secure, dependable software.
+              </p>
+              <ContactCardCtas />
             </div>
 
-            <div className="relative grid gap-8 p-6 sm:gap-10 sm:p-7 md:grid-cols-[1.2fr_1fr] md:items-stretch md:gap-6 md:p-6">
-              <div className="flex flex-col gap-5">
-                <h2 className="font-serif text-[2.25rem] font-medium leading-[1.05] tracking-tight text-foreground sm:text-[2.75rem] lg:text-[3.25rem]">
-                  Let&rsquo;s connect
-                </h2>
-                <p className="max-w-[29ch] text-[18px] leading-[1.4] tracking-tight text-foreground/65 sm:text-[22px] mb-6">
-                  I&rsquo;m always open to discussing new projects, creative
-                  ideas, or opportunities to be part of your visions. Just reach out!
+            <div className="border-background/15 bg-background/6 flex flex-col items-start justify-between gap-12 rounded-[1.1rem] border p-6 sm:p-8">
+              <div>
+                <p className="text-inverse-muted font-mono text-[12px] tracking-[0.16em] uppercase">
+                  Direct
                 </p>
-                <ContactCardCtas />
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="focus-ring text-background hover:text-inverse-accent mt-2 block text-[15px] font-medium break-all transition-colors"
+                >
+                  {EMAIL}
+                </a>
               </div>
-
-              <div className="border-foreground/8 flex flex-col items-center justify-center gap-6 rounded-[1.1rem] border bg-background p-6 sm:p-8">
-                <div className="flex items-center gap-3 opacity-75">
-                  <SocialIcon
-                    href={`mailto:${EMAIL}`}
-                    label="Email"
-                    lucideIcon={Mail}
-                  />
-                  <SocialIcon
-                    href="https://www.linkedin.com/in/aftab-nadaf/"
-                    label="LinkedIn"
-                    imageSrc="/images/icons/linkedin.svg"
-                  />
-                  <SocialIcon
-                    href="https://github.com/Aftab-1405"
-                    label="GitHub"
-                    imageSrc="/images/icons/github.svg"
-                  />
-                </div>
-                <div className="flex flex-col items-center gap-1 text-center">
-                  <p className="text-[13px] tracking-tight text-foreground/70">
-                    2026 &copy; Aftab Nadaf
-                  </p>
-                </div>
+              <div className="flex items-center gap-3">
+                <SocialIcon
+                  href={`mailto:${EMAIL}`}
+                  label="Email"
+                  icon={Mail}
+                />
+                <SocialIcon
+                  href="https://www.linkedin.com/in/aftab-nadaf/"
+                  label="LinkedIn"
+                  icon={Linkedin}
+                />
+                <SocialIcon
+                  href="https://github.com/Aftab-1405"
+                  label="GitHub"
+                  icon={Github}
+                />
+              </div>
+              <div>
+                <p className="text-inverse-muted text-[13px] tracking-tight">
+                  2026 &copy; Aftab Nadaf
+                </p>
               </div>
             </div>
           </div>
         </div>
-      </FadeIn>
+      </div>
     </section>
   );
 }
@@ -75,13 +79,11 @@ export function ContactCard(): ReactNode {
 function SocialIcon({
   href,
   label,
-  lucideIcon: LucideIcon,
-  imageSrc,
+  icon: Icon,
 }: {
   href: string;
   label: string;
-  lucideIcon?: React.ComponentType<{ className?: string; strokeWidth?: number }>;
-  imageSrc?: string;
+  icon: LucideIcon;
 }): ReactNode {
   const isExternal = href.startsWith("http");
   const props = isExternal
@@ -91,21 +93,10 @@ function SocialIcon({
     <Link
       href={href}
       aria-label={label}
-      className="border-foreground/8 hover:border-foreground/15 focus-ring inline-flex h-11 w-11 items-center justify-center rounded-xl border bg-background text-foreground/70 transition-colors hover:text-foreground"
+      className="focus-ring border-background/15 bg-background/6 text-background/70 hover:border-inverse-accent/50 hover:text-inverse-accent inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-colors"
       {...props}
     >
-      {LucideIcon ? (
-        <LucideIcon className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-      ) : imageSrc ? (
-        <Image
-          src={imageSrc}
-          alt=""
-          width={14}
-          height={14}
-          aria-hidden="true"
-          className="max-h-[14px] max-w-[14px] object-contain dark:invert"
-        />
-      ) : null}
+      <Icon className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
     </Link>
   );
 }

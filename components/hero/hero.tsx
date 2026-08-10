@@ -1,50 +1,120 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 
 import { HeroCtas } from "./hero-ctas";
-import { FadeIn, ScaleUnblur } from "@/components/ui/motion-primitives";
-import { PortraitMorph } from "./portrait-morph";
 
-const PORTRAIT_SRC = "/images/avatar/aftab-nadaf.png";
-const PORTRAIT_HOVER_SRC = "/images/avatar/aftab-nadaf.png";
+const METRICS = [
+  { value: "2 years", label: "SDET experience" },
+  { value: "60%", label: "faster regression" },
+  { value: "E2E", label: "banking workflows" },
+  { value: "UI + API", label: "automation coverage" },
+] as const;
+
+const FOCUS_SKILLS = [
+  "Selenium",
+  "Playwright",
+  "pytest",
+  "API testing",
+] as const;
 
 export function Hero(): ReactNode {
   return (
     <section className="relative w-full">
-      <div className="mx-auto w-full max-w-275 px-6 pt-44 pb-24 sm:px-10 sm:pt-56 sm:pb-32">
-        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-8">
-          <FadeIn className="flex flex-col gap-4">
-            <p className="text-[20px] leading-tight tracking-tight font-medium text-foreground">
-              Hey
-              <span aria-hidden="true" className="mx-0.5">
-                👋
+      <div className="mx-auto w-full max-w-275 px-6 pt-36 pb-0 sm:px-10 sm:pt-44">
+        <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[1.08fr_0.92fr] md:gap-14">
+          <div className="flex flex-col items-start gap-5">
+            <p className="border-accent/20 bg-accent-soft text-accent inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[13px] font-bold tracking-tight">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="bg-accent absolute inline-flex h-full w-full animate-ping rounded-full opacity-50 motion-reduce:animate-none" />
+                <span className="bg-accent relative inline-flex h-2 w-2 rounded-full" />
               </span>
-              , I&rsquo;m Aftab Nadaf
+              Associate Consultant at NuSummit Cybersecurity
             </p>
 
-            <h1 className="text-[2.75rem] font-medium leading-[1.05] tracking-tight text-foreground md:text-[2.5rem] lg:text-[3.65rem]">
-              <span className="block whitespace-nowrap">SDET /</span>
-              <span className="block whitespace-nowrap">Automation Tester</span>
+            <p className="text-foreground/70 text-[17px] font-medium tracking-tight">
+              Hey, I&rsquo;m Aftab <span aria-hidden="true">👋</span>
+            </p>
+
+            <h1 className="text-foreground max-w-[12ch] font-serif text-[3.15rem] leading-[0.98] font-medium tracking-[-0.04em] sm:text-[4rem] lg:text-[4.65rem]">
+              I build <span className="text-accent">test automation</span> that
+              makes releases safer.
             </h1>
 
-            <p className="max-w-[34ch] text-[22px] leading-[1.4] tracking-tight text-foreground/65">
-              Focused on catching what breaks before your
-              users do, calm, considered, and quietly thorough.
+            <p className="text-body-copy max-w-[48ch] text-[18px] leading-[1.55] tracking-tight sm:text-[20px]">
+              <strong className="text-foreground font-bold">
+                Associate Consultant
+              </strong>{" "}
+              at{" "}
+              <strong className="text-foreground font-bold">
+                NuSummit Cybersecurity
+              </strong>{" "}
+              with 2 years of experience across web, REST API, and corporate
+              banking systems. I built a Selenium–pytest framework that cut
+              regression execution time by 60%.
             </p>
 
             <HeroCtas />
-          </FadeIn>
+          </div>
 
-          <ScaleUnblur className="flex justify-stretch md:justify-end">
-            <div className="relative aspect-square w-full md:max-w-105 overflow-hidden rounded-4xl border border-foreground/8 bg-background p-1.5 shadow-sm">
-              <div className="relative h-full w-full overflow-hidden rounded-[1.6rem]">
-                <PortraitMorph
-                  srcA={PORTRAIT_SRC}
-                  srcB={PORTRAIT_HOVER_SRC}
-                  alt="Aftab portrait"
+          <div className="flex justify-stretch md:justify-end">
+            <div className="border-foreground/8 bg-background relative aspect-[4/5] w-full overflow-hidden rounded-4xl border p-1.5 shadow-sm md:max-w-96">
+              <div className="bg-muted relative h-full w-full overflow-hidden rounded-[1.6rem]">
+                <Image
+                  src="/images/avatar/aftab-nadaf-portrait.webp"
+                  alt="Portrait of Aftab Nadaf wearing sunglasses outdoors"
+                  fill
+                  priority
+                  sizes="(max-width: 767px) 100vw, 384px"
+                  className="object-cover transition duration-700 hover:scale-[1.02] motion-reduce:transition-none"
                 />
+                <div className="hero-skill-carousel absolute bottom-4 left-1/2 w-[88%] -translate-x-1/2 overflow-hidden rounded-xl border border-white/10 bg-black/35 py-2.5 text-white backdrop-blur-[2px]">
+                  <p className="sr-only">
+                    Core skills: {FOCUS_SKILLS.join(", ")}
+                  </p>
+                  <div
+                    aria-hidden="true"
+                    className="hero-skill-track flex w-max items-center"
+                  >
+                    {[0, 1].map((copy) => (
+                      <div
+                        key={copy}
+                        className="flex shrink-0 items-center gap-3 pr-3"
+                      >
+                        {FOCUS_SKILLS.map((skill) => (
+                          <span
+                            key={`${copy}-${skill}`}
+                            className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.08em] whitespace-nowrap uppercase"
+                          >
+                            {skill}
+                            <span
+                              aria-hidden="true"
+                              className="bg-accent h-1.5 w-1.5 rounded-full"
+                            />
+                          </span>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
-          </ScaleUnblur>
+          </div>
+        </div>
+
+        <div className="border-foreground/8 bg-background/75 mt-14 grid grid-cols-2 overflow-hidden rounded-3xl border backdrop-blur-sm sm:grid-cols-4">
+          {METRICS.map((metric, index) => (
+            <div
+              key={metric.label}
+              className={`px-5 py-5 sm:px-6 ${index > 0 ? "border-foreground/8 border-l" : ""} ${index === 2 ? "border-t border-l-0 sm:border-t-0 sm:border-l" : ""} ${index === 3 ? "border-t sm:border-t-0" : ""}`}
+            >
+              <p className="text-foreground font-serif text-[1.6rem] font-semibold tracking-tight">
+                {metric.value}
+              </p>
+              <p className="text-muted-copy mt-0.5 text-[12px] tracking-tight sm:text-[13px]">
+                {metric.label}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

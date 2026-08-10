@@ -35,27 +35,38 @@ const RESPONSIBILITIES: Responsibility[] = [
 
 export function Skills(): ReactNode {
   return (
-    <div className="flex flex-col gap-3">
-      <h3 className="text-foreground text-[15px] font-semibold tracking-tight">
-        What I do
-      </h3>
+    <section
+      className="flex flex-col gap-3"
+      aria-labelledby="capabilities-heading"
+    >
+      <h2
+        id="capabilities-heading"
+        className="text-foreground text-[15px] font-semibold tracking-tight"
+      >
+        Core capabilities
+      </h2>
       <div className="border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative rounded-4xl border p-2 sm:p-4">
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {RESPONSIBILITIES.map((item) => (
+          {RESPONSIBILITIES.map((item, index) => (
             <div
               key={item.title}
               className="bg-background border-foreground/5 flex flex-col gap-1.5 rounded-3xl border p-4"
             >
-              <h4 className="text-foreground text-[15px] font-semibold tracking-tight">
-                {item.title}
-              </h4>
-              <p className="text-foreground/65 text-[13.5px] leading-snug tracking-tight">
+              <div className="flex items-center gap-2.5">
+                <span className="text-accent font-mono text-[10px]">
+                  0{index + 1}
+                </span>
+                <h3 className="text-foreground text-[15px] font-semibold tracking-tight">
+                  {item.title}
+                </h3>
+              </div>
+              <p className="text-body-copy text-[14px] leading-snug tracking-tight">
                 {item.description}
               </p>
             </div>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

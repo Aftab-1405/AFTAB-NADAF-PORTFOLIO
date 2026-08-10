@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 export const siteConfig = {
   name: "Aftab Nadaf",
   description:
-    "Aftab Nadaf — SDET & Automation Engineer with 2 years of experience building Selenium-Python frameworks, automating REST API test suites, and delivering E2E quality for banking platforms. Cut regression time 60% via parallel execution.",
+    "Aftab Nadaf — Associate Consultant at NuSummit Cybersecurity, building Selenium-Python frameworks, REST API test suites, and E2E quality systems. Reduced regression time by 60% through parallel execution.",
   url: "https://aftab-nadaf-portfolio-8dxx.vercel.app",
-  ogImage: "/og-image.png",
+  ogImage: "/opengraph-image",
   creator: "Aftab Nadaf",
   authors: [
     {
@@ -34,6 +34,8 @@ export const siteConfig = {
     "Jira",
     "portfolio",
     "Aftab Nadaf",
+    "Associate Consultant",
+    "NuSummit Cybersecurity",
   ],
 } as const;
 
@@ -84,11 +86,6 @@ export const baseMetadata: Metadata = {
     description: siteConfig.description,
     images: [siteConfig.ogImage],
   },
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
-    apple: "/apple-icon.png",
-  },
   manifest: "/site.webmanifest",
 };
 
@@ -97,13 +94,11 @@ export function createMetadata({
   description,
   path = "/",
   image,
-  noIndex = false,
 }: {
   title?: string;
   description?: string;
   path?: string;
   image?: string;
-  noIndex?: boolean;
 }): Metadata {
   const url = `${siteConfig.url}${path}`;
   const ogImage = image ?? siteConfig.ogImage;
@@ -132,11 +127,5 @@ export function createMetadata({
       description: description ?? siteConfig.description,
       images: [ogImage],
     },
-    ...(noIndex && {
-      robots: {
-        index: false,
-        follow: false,
-      },
-    }),
   };
 }

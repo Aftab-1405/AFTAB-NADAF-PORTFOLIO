@@ -1,6 +1,5 @@
 import { ContactCard } from "@/components/contact/contact-card";
 import { Projects } from "@/components/projects/projects";
-import { FadeIn } from "@/components/ui/motion-primitives";
 import { createMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -15,15 +14,21 @@ export const metadata: Metadata = createMetadata({
 export default function ProjectsPage(): ReactNode {
   return (
     <main id="main-content" className="flex flex-1 flex-col">
-      <section className="mx-auto w-full max-w-275 px-6 pt-44 pb-16 sm:px-10 sm:pt-100 sm:pb-20">
-        <FadeIn className="flex flex-col items-center gap-5 text-center">
-          <h1 className="font-serif text-[2.75rem] font-medium leading-[1.05] tracking-tight text-foreground md:text-[3.25rem] lg:text-[3.75rem]">
-            My recent work
-          </h1>
-          <p className="max-w-[33ch] text-[20px] leading-[1.4] tracking-tight text-foreground/65 sm:text-[22px]">
-            Automation frameworks and backend systems built from scratch — testing and quality, top to bottom.
+      <section className="mx-auto w-full max-w-275 px-6 pt-36 pb-14 sm:px-10 sm:pt-44 sm:pb-20">
+        <div className="grid gap-5 md:grid-cols-[1fr_0.8fr] md:items-end">
+          <div>
+            <p className="text-accent font-mono text-[12px] font-semibold tracking-[0.18em] uppercase">
+              Projects · 2025–2026
+            </p>
+            <h1 className="text-foreground mt-3 max-w-[11ch] font-serif text-[3.15rem] leading-[0.98] font-medium tracking-[-0.04em] sm:text-[4rem] lg:text-[4.65rem]">
+              Building quality into the system.
+            </h1>
+          </div>
+          <p className="text-body-copy max-w-[39ch] text-[18px] leading-[1.55] tracking-tight md:justify-self-end md:text-[20px]">
+            Test automation, backend systems, and engineering experiments—each
+            built to make complex behavior easier to trust.
           </p>
-        </FadeIn>
+        </div>
       </section>
       <Projects />
       <ContactCard />

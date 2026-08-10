@@ -1,92 +1,102 @@
-import {
-  ArrowRight,
-  Bot,
-  Database,
-  ExternalLink,
-  Notebook,
-  ShieldCheck,
-  Wallet,
-} from "lucide-react";
-import type { ComponentType, ReactNode } from "react";
+import { ArrowRight, ExternalLink } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-
-import { DottedPattern } from "@/components/ui/dotted-pattern";
-import { FadeIn } from "@/components/ui/motion-primitives";
+import type { ReactNode } from "react";
 
 type Project = {
   id: string;
-  icon: ComponentType<{ className?: string }>;
-  iconLabel: string;
-  title: string;
+  name: string;
+  category: string;
+  headline: string;
   description: string;
-  meta: string;
+  date: string;
   link: string;
-  image?: string;
+  caseStudy?: string;
+  image: string;
+  stack: readonly string[];
+  proof: readonly string[];
 };
 
-const PROJECTS: Project[] = [
+const PROJECTS: readonly Project[] = [
   {
     id: "nopcommerce-automation",
-    icon: ShieldCheck,
-    iconLabel: "NopCommerce Test Suite",
-    title:
-      "A Selenium + pytest UI automation framework built on the Page Object Model.",
+    name: "NopCommerce Automation",
+    category: "Featured · Test automation",
+    headline:
+      "A maintainable UI automation framework built for fast, diagnosable regression testing.",
     description:
-      "Data-driven test suite for the NopCommerce admin panel: POM-structured page objects, Excel-based DDT, structured logging, screenshot-on-failure, and self-contained HTML reports.",
-    meta: "Test Automation Framework, Jul 2026",
+      "A Selenium and pytest framework for the NopCommerce admin panel, structured around the Page Object Model with data-driven execution and useful failure artifacts.",
+    date: "Jul 2026",
     link: "https://github.com/Aftab-1405/pytest-selenium-automation-framework",
-    image: "/images/projects/pytest-selenium-pom-project.png",
+    caseStudy: "/projects/nopcommerce-automation",
+    image: "/images/projects/pytest-selenium-pom-project.webp",
+    stack: ["Python", "Selenium", "pytest", "POM"],
+    proof: [
+      "Parallel execution",
+      "Excel-based DDT",
+      "HTML reports",
+      "Screenshots on failure",
+    ],
   },
   {
     id: "moonlit",
-    icon: Bot,
-    iconLabel: "Moonlit",
-    title:
-      "An agentic AI platform that lets you query relational databases in plain English.",
+    name: "Moonlit AI Agent",
+    category: "Full-stack AI agent",
+    headline:
+      "Ask a relational database questions in plain English—without giving the agent write access.",
     description:
-      "A LangGraph ReAct agent (FastAPI + React) that explores schema, plans queries, and executes safe read-only SQL across Postgres, MySQL, SQL Server, and Oracle.",
-    meta: "Full-Stack AI Agent, Jul 2026",
+      "A LangGraph ReAct agent that explores schemas, plans queries, and executes safe read-only SQL across four database engines.",
+    date: "Jul 2026",
     link: "https://github.com/Aftab-1405/Moonlit-AI-Agent",
-    image: "/images/projects/moonlit-ai-agent-project.png",
+    image: "/images/projects/moonlit-ai-agent-project.webp",
+    stack: ["LangGraph", "FastAPI", "React", "SQL"],
+    proof: ["Read-only execution", "Schema discovery", "4 database engines"],
   },
   {
     id: "demn-backend",
-    icon: Database,
-    iconLabel: "DEMN Backend",
-    title:
-      "A social media backend with AI-powered fact-checking built in.",
+    name: "DEMN Backend",
+    category: "Backend quality system",
+    headline:
+      "A social platform API with an automated fact-checking and moderation pipeline.",
     description:
-      "Flask + Celery API where every post and reel runs through an AI verification pipeline: OCR/speech extraction, claim checking with source validation, and content moderation.",
-    meta: "Backend API, Dec 2025",
+      "Every post and reel passes through OCR or speech extraction, claim validation, source checks, and content moderation before publishing.",
+    date: "Dec 2025",
     link: "https://github.com/Aftab-1405/DEMN-BACK-END",
-    image: "/images/projects/demn-back-end-project.png",
+    image: "/images/projects/demn-back-end-project.webp",
+    stack: ["Flask", "Celery", "OCR", "REST API"],
+    proof: ["Async pipeline", "Source validation", "Multimodal moderation"],
   },
   {
     id: "journal-app",
-    icon: Notebook,
-    iconLabel: "Journal App",
-    title: "A secure REST API for personal journal management.",
+    name: "Journal Management System",
+    category: "Secure backend API",
+    headline:
+      "A personal journal API designed around authentication, authorization, and data isolation.",
     description:
-      "Spring Boot + MongoDB service with BCrypt-hashed credentials, role-based access control, and strict per-user data isolation across all journal endpoints.",
-    meta: "Backend API, Jan 2026",
+      "A Spring Boot service with BCrypt credentials, role-based access control, and strict per-user isolation across journal endpoints.",
+    date: "Jan 2026",
     link: "https://github.com/Aftab-1405/Journal-Management-System",
-    image: "/images/projects/journal-management-system-project.png",
+    image: "/images/projects/journal-management-system-project.webp",
+    stack: ["Java", "Spring Boot", "MongoDB", "RBAC"],
+    proof: ["BCrypt credentials", "Role-based access", "Per-user isolation"],
   },
   {
     id: "payroll-system",
-    icon: Wallet,
-    iconLabel: "Payroll System",
-    title:
-      "A console-based payroll manager built to practice core OOP design.",
+    name: "Employee Payroll System",
+    category: "Java · OOP",
+    headline:
+      "A focused payroll model for practicing clean object-oriented design.",
     description:
-      "Java application modeling full-time and part-time employees with distinct salary rules, written as a hands-on exercise in object-oriented design principles.",
-    meta: "Java / OOP, Aug 2025",
+      "A console application that models full-time and part-time employees with distinct salary rules and shared abstractions.",
+    date: "Aug 2025",
     link: "https://github.com/Aftab-1405/Employee-Payroll-Management-System",
-    image: "/images/projects/employee-payroll-management-system-project.png",
+    image: "/images/projects/employee-payroll-management-system-project.webp",
+    stack: ["Java", "OOP", "Inheritance"],
+    proof: ["Salary rules", "Shared abstractions", "Extensible model"],
   },
 ];
 
-export type ProjectsProps = {
+type ProjectsProps = {
   withHeadline?: boolean;
   viewMoreVisible?: boolean;
 };
@@ -95,26 +105,39 @@ export function Projects({
   withHeadline = false,
   viewMoreVisible = false,
 }: ProjectsProps): ReactNode {
-  const items = viewMoreVisible ? PROJECTS.slice(0, 4) : PROJECTS;
+  const items = viewMoreVisible ? PROJECTS.slice(0, 3) : PROJECTS;
 
   return (
-    <section className="relative w-full">
+    <section
+      className="relative w-full"
+      aria-labelledby={withHeadline ? "projects-heading" : undefined}
+    >
       <div className="mx-auto w-full max-w-275 px-6 sm:px-10">
         {withHeadline ? (
-          <FadeIn className="flex flex-col items-center gap-5 pt-12 pb-10 text-center sm:pt-20 sm:pb-14">
-            <h2 className="font-serif text-[2.5rem] font-medium leading-[1.05] tracking-tight text-foreground md:text-[3rem] lg:text-[3.5rem]">
-              My projects
-            </h2>
-            <p className="max-w-[33ch] text-[18px] leading-[1.45] tracking-tight text-foreground/65 sm:text-[20px]">
-              Automation frameworks and backend systems I&rsquo;ve built to
-              sharpen how I test, and how I think about quality.
+          <div className="flex flex-col items-center gap-4 pt-8 pb-10 text-center sm:pt-12 sm:pb-14">
+            <p className="text-accent font-mono text-[12px] font-semibold tracking-[0.18em] uppercase">
+              Selected work
             </p>
-          </FadeIn>
+            <h2
+              id="projects-heading"
+              className="text-foreground font-serif text-[2.75rem] leading-none font-medium tracking-[-0.04em] md:text-[3.5rem]"
+            >
+              Built to be tested.
+            </h2>
+            <p className="text-body-copy max-w-[42ch] text-[18px] leading-[1.5] tracking-tight sm:text-[20px]">
+              Automation systems and backend projects with an emphasis on
+              reliability, maintainability, and useful feedback.
+            </p>
+          </div>
         ) : null}
 
-        <div className="columns-1 gap-6 md:columns-2 md:gap-7">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7">
           {items.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              featured={index === 0}
+            />
           ))}
         </div>
 
@@ -122,9 +145,9 @@ export function Projects({
           <div className="mt-12 flex justify-center sm:mt-16">
             <Link
               href="/projects"
-              className="border border-foreground/8 focus-ring group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5"
+              className="focus-ring group border-foreground/10 bg-background text-foreground hover:border-accent/30 hover:bg-accent-soft hover:text-accent inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-medium transition-colors"
             >
-              View all projects
+              Explore all projects
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
                 aria-hidden="true"
@@ -139,73 +162,121 @@ export function Projects({
 
 function ProjectCard({
   project,
-  index,
+  featured,
 }: {
   project: Project;
-  index: number;
+  featured: boolean;
 }): ReactNode {
-  const Icon = project.icon;
+  const href = project.caseStudy ?? project.link;
+  const isExternal = href.startsWith("http");
+
   return (
-    <FadeIn
-      delay={Math.min(index * 0.06, 0.3)}
-      className="mb-6 break-inside-avoid md:mb-7"
-    >
+    <div className={featured ? "md:col-span-2" : ""}>
       <Link
-        href={project.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${project.iconLabel} on GitHub`}
-        className="project-card focus-ring group block cursor-pointer rounded-3xl"
+        href={href}
+        {...(isExternal
+          ? { target: "_blank", rel: "noopener noreferrer" }
+          : {})}
+        aria-label={
+          isExternal
+            ? `${project.name} on GitHub (opens in a new tab)`
+            : `Read the ${project.name} case study`
+        }
+        className="project-card focus-ring group block h-full rounded-[1.75rem]"
       >
-        <article className="flex flex-col gap-4 rounded-3xl border border-foreground/8 bg-background p-3 sm:p-3.5">
-          <header className="flex items-center gap-2.5 px-1 pt-2">
-            <span className="text-sm font-medium tracking-tight text-foreground">
-              {project.iconLabel}
-            </span>
-            <ExternalLink
-              className="ml-auto h-3.5 w-3.5 text-foreground/40"
-              aria-hidden="true"
+        <article
+          className={`border-foreground/8 bg-background grid h-full overflow-hidden rounded-[1.75rem] border p-3.5 ${
+            featured
+              ? "gap-5 lg:grid-cols-[1.15fr_0.85fr] lg:items-stretch"
+              : "gap-5"
+          }`}
+        >
+          <div className="ring-foreground/5 relative aspect-[3/2] self-center overflow-hidden rounded-2xl bg-[#02040d] ring-1">
+            <Image
+              src={project.image}
+              alt=""
+              fill
+              sizes={
+                featured
+                  ? "(max-width: 1023px) 100vw, 620px"
+                  : "(max-width: 767px) 100vw, 520px"
+              }
+              className={`${featured ? "object-contain" : "object-cover"} transition-transform duration-700 group-hover:scale-[1.025] motion-reduce:transition-none`}
             />
-          </header>
+          </div>
 
           <div
-            className="project-card__image ring-foreground/5 relative flex w-full items-center justify-center overflow-hidden rounded-2xl bg-foreground/5 ring-1"
-            style={{ aspectRatio: 3 / 2 }}
+            className={`flex flex-col px-2 pb-2 ${featured ? "justify-center py-4 lg:px-7" : ""}`}
           >
-            {project.image ? (
-              <img
-                src={project.image}
-                alt={project.title}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                draggable={false}
+            <div className="flex items-center gap-3">
+              <p className="text-accent font-mono text-[11px] font-semibold tracking-[0.14em] uppercase">
+                {project.category}
+              </p>
+              <ExternalLink
+                className="text-muted-copy group-hover:text-accent ml-auto h-3.5 w-3.5 transition-colors"
+                aria-hidden="true"
               />
-            ) : (
-              <>
-                <div className="project-card__image-inner">
-                  <DottedPattern className="absolute inset-0 h-full w-full" />
-                </div>
-                <Icon
-                  className="relative h-10 w-10 text-foreground/25"
-                  aria-hidden="true"
-                />
-              </>
-            )}
-          </div>
+            </div>
 
-          <div className="flex flex-col gap-2.5 px-1 pb-1">
-            <h3 className="text-[20px] font-medium leading-[1.2] tracking-tight text-foreground sm:text-[22px]">
-              {project.title}
+            <h3
+              className={`text-foreground mt-3 font-serif leading-[1.05] font-semibold tracking-[-0.035em] ${featured ? "text-[2rem] sm:text-[2.5rem]" : "text-[1.65rem]"}`}
+            >
+              {project.name}
             </h3>
-            <p className="text-[14px] leading-normal tracking-tight text-foreground/65 sm:text-[15px]">
+            <p
+              className={`text-foreground mt-3 leading-snug font-medium tracking-tight ${featured ? "text-[19px]" : "text-[17px]"}`}
+            >
+              {project.headline}
+            </p>
+            <p className="text-muted-copy mt-3 text-[14px] leading-relaxed tracking-tight sm:text-[15px]">
               {project.description}
             </p>
-          </div>
 
-          <p className="px-1 pb-2 text-[12px] tracking-tight text-foreground/50">
-            {project.meta}
-          </p>
+            <ul
+              className="mt-5 flex flex-wrap gap-2"
+              aria-label="Technology stack"
+            >
+              {project.stack.map((item) => (
+                <li
+                  key={item}
+                  className="border-foreground/8 bg-foreground/[0.025] text-foreground/65 rounded-lg border px-2.5 py-1 text-[12px] font-medium"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <ul
+              className="border-foreground/8 mt-5 grid gap-2 border-t pt-4 sm:grid-cols-2"
+              aria-label="Project highlights"
+            >
+              {project.proof.map((item) => (
+                <li
+                  key={item}
+                  className="text-muted-copy flex items-center gap-2 text-[12px]"
+                >
+                  <span
+                    className="bg-accent h-1.5 w-1.5 rounded-full"
+                    aria-hidden="true"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <div className="text-muted-copy mt-5 flex items-center text-[12px]">
+              <span>{project.date}</span>
+              <span className="text-foreground/70 group-hover:text-accent ml-auto inline-flex items-center gap-1.5 font-medium transition-colors">
+                {project.caseStudy ? "Read case study" : "View repository"}
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </span>
+            </div>
+          </div>
         </article>
       </Link>
-    </FadeIn>
+    </div>
   );
 }
