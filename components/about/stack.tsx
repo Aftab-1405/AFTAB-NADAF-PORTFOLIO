@@ -1,57 +1,31 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
-
-type Tool = {
-  label: string;
-  icon: string;
-};
 
 type ToolGroup = {
   title: string;
   description: string;
-  tools: readonly Tool[];
+  tools: readonly string[];
 };
 
 const GROUPS: readonly ToolGroup[] = [
   {
-    title: "Automation & API",
-    description: "Designing, executing, and diagnosing reliable test suites.",
-    tools: [
-      { label: "Selenium", icon: "/images/icons/selenium.svg" },
-      { label: "Playwright", icon: "/images/icons/playwright.svg" },
-      { label: "pytest", icon: "/images/icons/pytest.svg" },
-      { label: "Postman", icon: "/images/icons/postman.svg" },
-    ],
+    title: "AI applications",
+    description: "Orchestrating tool calls and controlling access to retrieved data.",
+    tools: ["LangGraph", "LangChain", "Amazon Bedrock", "Qdrant", "FastAPI"],
   },
   {
-    title: "Languages & data",
-    description: "Building frameworks and validating behavior below the UI.",
-    tools: [
-      { label: "Python", icon: "/images/icons/python.svg" },
-      { label: "Java", icon: "/images/icons/java.svg" },
-      { label: "MySQL", icon: "/images/icons/mysql.svg" },
-      { label: "Linux", icon: "/images/icons/linux.svg" },
-    ],
+    title: "Web and API testing",
+    description: "Inspecting HTTP traffic and testing application behavior.",
+    tools: ["Burp Suite", "OWASP ZAP", "Postman", "ffuf", "Nuclei", "Nikto", "sqlmap"],
   },
   {
-    title: "Delivery workflow",
-    description: "Keeping quality visible throughout planning and delivery.",
-    tools: [
-      { label: "Git", icon: "/images/icons/git.svg" },
-      { label: "GitHub", icon: "/images/icons/github.svg" },
-      { label: "Jira", icon: "/images/icons/jira.svg" },
-      { label: "Confluence", icon: "/images/icons/confluence.svg" },
-    ],
+    title: "Security reviews",
+    description: "Tracking findings at work and scanning personal code with Daybreak.",
+    tools: ["Tenable.sc", "NXAM", "ServiceNow", "OpenAI Daybreak"],
   },
   {
-    title: "AI-assisted engineering",
-    description:
-      "Using modern assistants thoughtfully to explore and iterate faster.",
-    tools: [
-      { label: "Claude Code", icon: "/images/icons/anthropic.svg" },
-      { label: "Cursor", icon: "/images/icons/cursor.svg" },
-      { label: "Codex", icon: "/images/icons/openai.svg" },
-    ],
+    title: "Development and testing",
+    description: "Building APIs, querying databases and automating tests.",
+    tools: ["Python", "Java", "C++", "SQL", "PostgreSQL", "MySQL", "Git", "GitHub", "pytest", "Selenium"],
   },
 ];
 
@@ -65,9 +39,6 @@ export function Stack(): ReactNode {
         >
           Technical toolkit
         </h2>
-        <p className="text-muted-copy mt-1 text-[14px]">
-          Grouped by how I use each tool—not just a logo wall.
-        </p>
       </div>
 
       <div className="border-foreground/5 bg-foreground/[0.02] dark:bg-foreground/[0.05] grid gap-3 rounded-4xl border p-2 sm:grid-cols-2 sm:p-4">
@@ -88,22 +59,10 @@ export function Stack(): ReactNode {
             >
               {group.tools.map((tool) => (
                 <li
-                  key={tool.label}
+                  key={tool}
                   className="border-foreground/8 bg-foreground/[0.025] text-foreground/70 inline-flex items-center gap-2 rounded-xl border px-2.5 py-2 text-[12px] font-medium"
                 >
-                  <span
-                    className="flex h-6 w-6 items-center justify-center rounded-lg bg-white ring-1 ring-black/5"
-                    aria-hidden="true"
-                  >
-                    <Image
-                      src={tool.icon}
-                      alt=""
-                      width={14}
-                      height={14}
-                      className="h-3.5 w-3.5 object-contain"
-                    />
-                  </span>
-                  {tool.label}
+                  {tool}
                 </li>
               ))}
             </ul>

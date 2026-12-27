@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 export const metadata: Metadata = createMetadata({
   title: "Projects",
   description:
-    "Automation frameworks, REST API test suites, and backend systems built by Aftab Nadaf — Python, Selenium, pytest, Playwright, FastAPI, Flask, Spring Boot.",
+    "Explore Aftab Nadaf’s security projects, including Moonlit’s read-only SQL tools, isolated retrieval and a journal API with per-user access controls.",
   path: "/projects",
 });
 
@@ -21,12 +21,12 @@ export default function ProjectsPage(): ReactNode {
               Projects · 2025–2026
             </p>
             <h1 className="text-foreground mt-3 max-w-[11ch] font-serif text-[3.15rem] leading-[0.98] font-medium tracking-[-0.04em] sm:text-[4rem] lg:text-[4.65rem]">
-              Building quality into the system.
+              Security in practice.
             </h1>
           </div>
           <p className="text-body-copy max-w-[39ch] text-[18px] leading-[1.55] tracking-tight md:justify-self-end md:text-[20px]">
-            Test automation, backend systems, and engineering experiments—each
-            built to make complex behavior easier to trust.
+            From a database agent to a private journal, these projects explore
+            what each user can read, change and share.
           </p>
         </div>
       </section>

@@ -7,29 +7,29 @@ type Responsibility = {
 
 const RESPONSIBILITIES: Responsibility[] = [
   {
-    title: "Test Automation Architecture",
+    title: "AI agent security",
     description:
-      "Design and maintain scalable Page Object Model (POM) frameworks using Selenium, Playwright, and Pytest with parallel execution.",
+      "I test Moonlit for prompt injection, restrict SQL tools to read-only access and scope retrieval to the current user and conversation.",
   },
   {
-    title: "REST API Testing & Validation",
+    title: "Web and API security",
     description:
-      "Validate backend services, JSON schema compliance, response codes, and payload data using Postman and Python Requests.",
+      "I review source code and check authentication, authorization, input validation and CSRF protection in my personal projects.",
   },
   {
-    title: "E2E & Functional Testing",
+    title: "Vulnerability management",
     description:
-      "Build regression and smoke test suites for complex banking workflows including payment channels, maker-checker rules, and UAT.",
+      "I schedule scans in Tenable.sc, investigate CVEs and track remediation in NXAM and ServiceNow.",
   },
   {
-    title: "Data Integrity & SQL Validation",
+    title: "Configuration assessment",
     description:
-      "Execute database queries and verification scripts to validate transaction states, record persistence, and backend data integrity.",
+      "I automate evidence checks in Python and separate submission, checking and review through role-based access controls.",
   },
   {
-    title: "Defect Triage & Agile Quality",
+    title: "Security regression testing",
     description:
-      "Lead bug tracking, root-cause analysis, and defect lifecycle management in Jira while collaborating closely with dev teams.",
+      "I write repeatable checks for security controls. One Moonlit test verifies that session data is escaped before it enters a prompt.",
   },
 ];
 

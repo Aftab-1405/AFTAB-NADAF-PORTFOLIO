@@ -11,7 +11,7 @@ export function HeroCtas(): ReactNode {
         href="/projects"
         className="focus-ring group bg-foreground text-background inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-medium transition-transform hover:-translate-y-0.5 motion-reduce:transform-none"
       >
-        View automation work
+        Explore projects
         <ArrowRight
           className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
           aria-hidden="true"
@@ -19,7 +19,7 @@ export function HeroCtas(): ReactNode {
       </Link>
       <ContactButton />
       <a
-        href="https://drive.google.com/file/d/1cbebScFYSpSBmhGS9FKq87mkUKdldysm/view?usp=sharing"
+        href="/Aftab_Nadaf_AI_Application_Security.pdf"
         target="_blank"
         rel="noopener noreferrer"
         className="focus-ring text-foreground/65 hover:text-foreground inline-flex h-11 items-center justify-center gap-2 rounded-xl px-2 text-sm font-medium transition-colors"

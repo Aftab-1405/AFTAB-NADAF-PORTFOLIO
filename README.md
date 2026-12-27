@@ -1,6 +1,6 @@
 # Aftab Nadaf — Portfolio
 
-A personal portfolio website built with **Next.js**, **TypeScript**, and **Tailwind CSS v4**. Designed and developed by **me**. I'm an Associate Consultant at NuSummit Cybersecurity with 2 years of experience building test automation frameworks, REST API test suites, and delivering E2E quality for banking platforms.
+A personal portfolio website built with **Next.js**, **TypeScript**, and **Tailwind CSS v4**. Designed and developed by **me**. I'm an Associate Consultant at NuSummit Cybersecurity focused on AI and application security. I automate configuration assessments at work and build security controls for Moonlit, my personal AI database assistant.
 
 🌐 **Live:** [https://aftab-nadaf-portfolio-8dxx.vercel.app](https://aftab-nadaf-portfolio-8dxx.vercel.app)
 
@@ -11,9 +11,9 @@ A personal portfolio website built with **Next.js**, **TypeScript**, and **Tailw
 This portfolio showcases my:
 
 - **Professional experience** at **NuSummit Cybersecurity**, **Quality Kiosk Technologies**, and **CodeMind Technologies**
-- **Projects** spanning Selenium-Python automation frameworks, AI agents, and backend APIs
-- **Skills** in SDET tooling: Selenium, Playwright, pytest, Postman, REST API testing, and more
-- **Tech stack**: Selenium, Python, Pytest, Playwright, Java, Postman, Git, Jira, SQL, and AI-native tools (Claude Code, Cursor, Codex)
+- **Projects** covering AI agents, API access control, content moderation and testing
+- **Security work** including vulnerability management, configuration assessment and prompt injection testing
+- **Tools** including Python, FastAPI, LangGraph, Qdrant, Burp Suite and Tenable.sc
 
 ---
 
@@ -40,7 +40,7 @@ This portfolio showcases my:
 - ✅ **Lenis Smooth Scroll** with anchor-link integration on a single rAF loop
 - ✅ **Animated Pill Nav** — CSS-animated active indicator, hydration-safe theme toggle
 - ✅ **Outcome-led Hero** — role availability, measurable impact, and optimized portrait
-- ✅ **Projects Grid** — featured automation case study with structured proof points
+- ✅ **Projects Grid** — featured Moonlit project with structured proof points
 - ✅ **Categorized Toolkit** — skills grouped by how they are used in delivery
 - ✅ **Direct Contact CTA** — predictable email action with résumé and social links
 - ✅ **Experience Timeline** — grouped roles with local, theme-aware company logos
@@ -65,11 +65,11 @@ This portfolio showcases my:
 
 - **Nav** — Fixed floating pill nav with animated active indicator and theme toggle
 - **Hero** — Outcome-led headline, optimized portrait, proof metrics, and clear CTAs
-- **Projects** — Intentional grid with a featured automation case study and evidence points
+- **Projects** — Intentional grid with a featured Moonlit project and evidence points
 - **About / Bio** — Professional introduction, banking context, and measurable outcomes
 - **About / Experience** — Grouped company timeline (NuSummit Cybersecurity, Quality Kiosk, CodeMind)
 - **About / Education** — Shivaji University, Kolhapur — B.Tech CSE (CGPA: 8.30)
-- **About / Skills** — Core SDET capabilities and categorized technical toolkit
+- **About / Skills** — Security capabilities and categorized technical toolkit
 - **Contact Card** — Recruiter-focused email, résumé, and social links
 
 ---
@@ -78,10 +78,10 @@ This portfolio showcases my:
 
 | Project                       | Stack                                                                                                        | Description                                                                                    |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| **NopCommerce Automation**    | Selenium, pytest, Python, POM, X-Dist                                                                        | POM-structured UI automation framework with Excel DDT, screenshot-on-failure, and HTML reports |
-| **Moonlit AI Agent**          | Python, LangGraph, FastAPI, ReactJS, Redis Stack, Qdrant, Firestore Authentication, Firebase, Amazon Bedrock | Agentic AI that queries relational databases in plain English using ReAct planning             |
-| **DEMN Backend**              | Python, Flask, Celery, OCR, Gemini Multimodal                                                                | Social media backend with AI-powered fact-checking and content moderation pipeline             |
+| **Moonlit AI Agent**          | Python, LangGraph, FastAPI, ReactJS, Redis Stack, Qdrant, Firebase Authentication, Amazon Bedrock | Read-only SQL tools, user-scoped retrieval and request-level audit logging             |
 | **Journal Management System** | Java, Spring Boot, Spring Security, MongoDB                                                                  | Secure REST API with BCrypt auth, role-based access control, and per-user data isolation       |
+| **DEMN Backend**              | Python, Flask, Celery, OCR, Gemini Multimodal                                                                | Social media backend with AI-powered fact-checking and content moderation pipeline             |
+| **NopCommerce Automation**    | Selenium, pytest, Python, POM, X-Dist                                                                        | POM-structured UI automation framework with Excel DDT, screenshot-on-failure, and HTML reports |
 | **Employee Payroll System**   | Java, OOPs                                                                                                   | Console-based OOP payroll manager modeling full-time and part-time employees                   |
 
 ---
@@ -133,7 +133,7 @@ aftab-nadaf-portfolio/
 │   │   └── page.tsx                   # About route (story, outcomes, experience, skills, education)
 │   ├── projects/
 │   │   ├── nopcommerce-automation/
-│   │   │   └── page.tsx               # Featured automation case study
+│   │   │   └── page.tsx               # Automation case study
 │   │   └── page.tsx                   # Projects route (full 5-card grid)
 │   ├── globals.css                    # Design tokens, site-frame, project-card styles
 │   ├── layout.tsx                     # Root layout (fonts, providers, nav, backdrop, site-frame)
@@ -148,7 +148,7 @@ aftab-nadaf-portfolio/
 │   ├── about/
 │   │   ├── education.tsx              # Education list with logo squares (Shivaji University)
 │   │   ├── experience.tsx             # Grouped professional experience timeline
-│   │   ├── skills.tsx                 # Core SDET capability cards
+│   │   ├── skills.tsx                 # Security capability cards
 │   │   └── stack.tsx                  # Categorized technical toolkit
 │   ├── contact/
 │   │   ├── contact-button.tsx         # Direct email CTA
@@ -218,7 +218,7 @@ Swap [`public/images/avatar/aftab-nadaf-portrait.webp`](public/images/avatar/aft
 
 ### 3. Update Hero Copy
 
-Edit [`components/hero/hero.tsx`](components/hero/hero.tsx) to change the headline, eyebrow text, and subtitle. Edit [`components/hero/hero-ctas.tsx`](components/hero/hero-ctas.tsx) to update the Resume link (currently pointing to Google Drive).
+Edit [`components/hero/hero.tsx`](components/hero/hero.tsx) to change the headline, eyebrow text, and subtitle. Edit [`components/hero/hero-ctas.tsx`](components/hero/hero-ctas.tsx) to update the Resume link (served from `public/`).
 
 ### 4. Update Contact Info
 
@@ -261,11 +261,7 @@ Edit the `GROUPS` array in [`components/about/stack.tsx`](components/about/stack
 {
   title: string;
   description: string;
-  tools: {
-    label: string;
-    icon: string;
-  }
-  [];
+  tools: readonly string[];
 }
 ```
 
@@ -300,7 +296,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = createMetadata({
   title: "Blog",
-  description: "Thoughts on test automation and software quality.",
+  description: "Notes on AI and application security.",
   path: "/blog",
 });
 
@@ -375,7 +371,7 @@ The palette uses an editorial monochrome base with a focused blue accent:
 | Email    | an713374@gmail.com                                                                                 |
 | LinkedIn | [linkedin.com/in/aftab-nadaf](https://www.linkedin.com/in/aftab-nadaf/)                            |
 | GitHub   | [github.com/Aftab-1405](https://github.com/Aftab-1405)                                             |
-| Resume   | [Google Drive](https://drive.google.com/file/d/1cbebScFYSpSBmhGS9FKq87mkUKdldysm/view?usp=sharing) |
+| Resume   | [AI & Application Security PDF](public/Aftab_Nadaf_AI_Application_Security.pdf) |
 
 ---
 

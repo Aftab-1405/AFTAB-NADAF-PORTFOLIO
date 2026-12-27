@@ -74,7 +74,7 @@ export default function OpenGraphImage(): ImageResponse {
               fontWeight: 700,
             }}
           >
-            Test automation that makes releases safer.
+            AI &amp; Application Security
           </div>
           <div
             style={{
@@ -85,11 +85,11 @@ export default function OpenGraphImage(): ImageResponse {
               fontSize: 24,
             }}
           >
-            <span>2 years experience</span>
+            <span>Agent permissions</span>
             <span>·</span>
-            <span>60% faster regression</span>
+            <span>Web &amp; API security</span>
             <span>·</span>
-            <span>UI + API</span>
+            <span>Python automation</span>
           </div>
         </div>
       </div>

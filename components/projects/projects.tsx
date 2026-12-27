@@ -19,38 +19,32 @@ type Project = {
 
 const PROJECTS: readonly Project[] = [
   {
-    id: "nopcommerce-automation",
-    name: "NopCommerce Automation",
-    category: "Featured · Test automation",
-    headline:
-      "A maintainable UI automation framework built for fast, diagnosable regression testing.",
-    description:
-      "A Selenium and pytest framework for the NopCommerce admin panel, structured around the Page Object Model with data-driven execution and useful failure artifacts.",
-    date: "Jul 2026",
-    link: "https://github.com/Aftab-1405/pytest-selenium-automation-framework",
-    caseStudy: "/projects/nopcommerce-automation",
-    image: "/images/projects/pytest-selenium-pom-project.webp",
-    stack: ["Python", "Selenium", "pytest", "POM"],
-    proof: [
-      "Parallel execution",
-      "Excel-based DDT",
-      "HTML reports",
-      "Screenshots on failure",
-    ],
-  },
-  {
     id: "moonlit",
     name: "Moonlit AI Agent",
-    category: "Full-stack AI agent",
+    category: "Featured · AI security",
     headline:
-      "Ask a relational database questions in plain English—without giving the agent write access.",
+      "How can an AI assistant answer database questions while respecting user permissions?",
     description:
-      "A LangGraph ReAct agent that explores schemas, plans queries, and executes safe read-only SQL across four database engines.",
+      "I limited Moonlit’s SQL tools to read-only queries. Before retrieving context from Qdrant, the app checks conversation ownership and filters results by user and conversation.",
     date: "Jul 2026",
     link: "https://github.com/Aftab-1405/Moonlit-AI-Agent",
     image: "/images/projects/moonlit-ai-agent-project.webp",
-    stack: ["LangGraph", "FastAPI", "React", "SQL"],
-    proof: ["Read-only execution", "Schema discovery", "4 database engines"],
+    stack: ["LangGraph", "FastAPI", "Qdrant", "SQL"],
+    proof: ["Read-only SQL", "Isolated retrieval", "Audit logs"],
+  },
+  {
+    id: "journal-app",
+    name: "Journal Management System",
+    category: "Secure backend API",
+    headline:
+      "A personal journal API designed around authentication, authorization, and data isolation.",
+    description:
+      "A Spring Boot service with BCrypt credentials, role-based access control, and strict per-user isolation across journal endpoints.",
+    date: "Jan 2026",
+    link: "https://github.com/Aftab-1405/Journal-Management-System",
+    image: "/images/projects/journal-management-system-project.webp",
+    stack: ["Java", "Spring Boot", "MongoDB", "RBAC"],
+    proof: ["BCrypt credentials", "Role-based access", "Per-user isolation"],
   },
   {
     id: "demn-backend",
@@ -67,18 +61,24 @@ const PROJECTS: readonly Project[] = [
     proof: ["Async pipeline", "Source validation", "Multimodal moderation"],
   },
   {
-    id: "journal-app",
-    name: "Journal Management System",
-    category: "Secure backend API",
+    id: "nopcommerce-automation",
+    name: "NopCommerce Automation",
+    category: "Test automation",
     headline:
-      "A personal journal API designed around authentication, authorization, and data isolation.",
+      "A maintainable UI automation framework built for fast, diagnosable regression testing.",
     description:
-      "A Spring Boot service with BCrypt credentials, role-based access control, and strict per-user isolation across journal endpoints.",
-    date: "Jan 2026",
-    link: "https://github.com/Aftab-1405/Journal-Management-System",
-    image: "/images/projects/journal-management-system-project.webp",
-    stack: ["Java", "Spring Boot", "MongoDB", "RBAC"],
-    proof: ["BCrypt credentials", "Role-based access", "Per-user isolation"],
+      "A Selenium and pytest framework for the NopCommerce admin panel, structured around the Page Object Model with data-driven execution and useful failure artifacts.",
+    date: "Jul 2026",
+    link: "https://github.com/Aftab-1405/pytest-selenium-automation-framework",
+    caseStudy: "/projects/nopcommerce-automation",
+    image: "/images/projects/pytest-selenium-pom-project.webp",
+    stack: ["Python", "Selenium", "pytest", "POM"],
+    proof: [
+      "Parallel execution",
+      "Excel-based DDT",
+      "HTML reports",
+      "Screenshots on failure",
+    ],
   },
   {
     id: "payroll-system",
@@ -122,11 +122,11 @@ export function Projects({
               id="projects-heading"
               className="text-foreground font-serif text-[2.75rem] leading-none font-medium tracking-[-0.04em] md:text-[3.5rem]"
             >
-              Built to be tested.
+              Who can access what?
             </h2>
             <p className="text-body-copy max-w-[42ch] text-[18px] leading-[1.5] tracking-tight sm:text-[20px]">
-              Automation systems and backend projects with an emphasis on
-              reliability, maintainability, and useful feedback.
+              Explore how I handle permissions, private data and content
+              checks in the applications I build.
             </p>
           </div>
         ) : null}

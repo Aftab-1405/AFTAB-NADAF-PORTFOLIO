@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
 export const metadata: Metadata = createMetadata({
   title: "About",
   description:
-    "Associate Consultant at NuSummit Cybersecurity with 2 years of SDET experience across Selenium-Python frameworks, REST API automation, and E2E banking platform testing.",
+    "Aftab Nadaf on testing banking APIs, automating configuration assessments at NuSummit and securing Moonlit, a personal AI database assistant.",
   path: "/about",
 });
 
@@ -24,50 +24,27 @@ export default function AboutPage(): ReactNode {
               About me
             </p>
             <h1 className="text-foreground mt-3 max-w-[11ch] font-serif text-[3.15rem] leading-[0.98] font-medium tracking-[-0.04em] sm:text-[4rem] lg:text-[4.65rem]">
-              Quality is a system, not a final check.
+              From banking APIs to AI security.
             </h1>
           </div>
           <div className="text-foreground/70 space-y-6 text-[17px] leading-[1.7] tracking-tight sm:text-[18px]">
             <p>
-              I&rsquo;m{" "}
-              <strong className="text-foreground font-semibold">
-                Aftab Nadaf
-              </strong>
-              , an{" "}
-              <strong className="text-foreground font-bold">
-                Associate Consultant
-              </strong>{" "}
-              at{" "}
-              <strong className="text-foreground font-bold">
-                NuSummit Cybersecurity
-              </strong>{" "}
-              with 2 years of experience in SDET and test automation. I test web
-              applications, REST APIs, and complex banking workflows, building
-              systems that are structured, maintainable, and easy to trust.
+              I&rsquo;m Aftab Nadaf, an Associate Consultant at NuSummit
+              Cybersecurity. I review vulnerability findings, investigate false
+              positives and coordinate fixes with the teams responsible.
             </p>
             <p>
-              At Quality Kiosk, I delivered functional and E2E testing for the{" "}
-              <strong className="text-foreground font-semibold">
-                iGTB 2.0 corporate banking platform
-              </strong>{" "}
-              at IDFC First Bank—covering payment workflows, beneficiary
-              management, maker-checker configurations, and UAT with the
-              client&rsquo;s operations team.
+              I built <strong>Omicron</strong> to speed up configuration
+              assessments. An LLM translates requirements into rules. Python
+              checks the evidence and flags ambiguous cases for human review.
+              In testing, Omicron checked 64 controls in 10 minutes, an
+              estimated 92% reduction in analysis time compared with manual review.
             </p>
             <p>
-              I also architected a hybrid Selenium–Python framework using POM
-              and pytest that reduced regression execution time by{" "}
-              <strong className="text-accent font-semibold">60%</strong> through
-              parallel execution. In August 2026, I joined{" "}
-              <strong className="text-foreground font-bold">
-                NuSummit Cybersecurity
-              </strong>{" "}
-              as an{" "}
-              <strong className="text-foreground font-bold">
-                Associate Consultant
-              </strong>
-              , where I&rsquo;m continuing to deepen that work across quality
-              engineering and cybersecurity.
+              At Quality Kiosk, I tested who could initiate and approve banking
+              transactions. I took that same question of permissions into{" "}
+              <strong>Moonlit</strong>, my personal AI project. What should a
+              database agent be allowed to read on behalf of each user?
             </p>
           </div>
         </div>
@@ -75,8 +52,8 @@ export default function AboutPage(): ReactNode {
         <div className="border-foreground/8 bg-background/75 mt-12 grid overflow-hidden rounded-3xl border sm:grid-cols-3">
           {[
             ["2 years", "Professional experience"],
-            ["60%", "Regression time reduced"],
-            ["NEFT · RTGS · IMPS", "Banking flows tested"],
+            ["64", "Controls checked in 10 min"],
+            ["92%", "Estimated analysis time saved"],
           ].map(([value, label], index) => (
             <div
               key={label}

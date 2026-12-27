@@ -22,14 +22,14 @@ export function ContactCard(): ReactNode {
           <div className="relative grid gap-8 p-6 sm:gap-10 sm:p-8 md:grid-cols-[1.2fr_0.8fr] md:items-stretch md:gap-8 md:p-9">
             <div className="flex flex-col items-start gap-5">
               <p className="text-inverse-accent font-mono text-[12px] font-semibold tracking-[0.18em] uppercase">
-                Have a quality challenge?
+                Get in touch
               </p>
               <h2 className="text-background max-w-[11ch] font-serif text-[2.75rem] leading-[1] font-medium tracking-tight sm:text-[3.5rem] lg:text-[4rem]">
-                Let&rsquo;s make the next release safer.
+                Let&rsquo;s talk security.
               </h2>
               <p className="text-background/65 mb-4 max-w-[39ch] text-[17px] leading-[1.55] tracking-tight sm:text-[19px]">
-                I&rsquo;m always open to automation challenges and conversations
-                with teams that care about secure, dependable software.
+                I&rsquo;m interested in AI security, product security and
+                application security roles, especially in Pune.
               </p>
               <ContactCardCtas />
             </div>

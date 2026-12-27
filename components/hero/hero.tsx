@@ -4,17 +4,17 @@ import type { ReactNode } from "react";
 import { HeroCtas } from "./hero-ctas";
 
 const METRICS = [
-  { value: "2 years", label: "SDET experience" },
-  { value: "60%", label: "faster regression" },
-  { value: "E2E", label: "banking workflows" },
-  { value: "UI + API", label: "automation coverage" },
+  { value: "2 years", label: "security & software testing" },
+  { value: "64", label: "controls assessed" },
+  { value: "10 min", label: "Omicron test run" },
+  { value: "60%", label: "less regression time at Quality Kiosk" },
 ] as const;
 
 const FOCUS_SKILLS = [
-  "Selenium",
-  "Playwright",
-  "pytest",
-  "API testing",
+  "AI security",
+  "Web & API security",
+  "Python",
+  "Access control",
 ] as const;
 
 export function Hero(): ReactNode {
@@ -36,21 +36,14 @@ export function Hero(): ReactNode {
             </p>
 
             <h1 className="text-foreground max-w-[12ch] font-serif text-[3.15rem] leading-[0.98] font-medium tracking-[-0.04em] sm:text-[4rem] lg:text-[4.65rem]">
-              I build <span className="text-accent">test automation</span> that
-              makes releases safer.
+              I secure <span className="text-accent">AI agents</span> and web
+              APIs.
             </h1>
 
             <p className="text-body-copy max-w-[48ch] text-[18px] leading-[1.55] tracking-tight sm:text-[20px]">
-              <strong className="text-foreground font-bold">
-                Associate Consultant
-              </strong>{" "}
-              at{" "}
-              <strong className="text-foreground font-bold">
-                NuSummit Cybersecurity
-              </strong>{" "}
-              with 2 years of experience across web, REST API, and corporate
-              banking systems. I built a Selenium–pytest framework that cut
-              regression execution time by 60%.
+              At NuSummit, I automate security reviews with Python. In my
+              personal project Moonlit, I built controls that limit what an AI
+              agent can query and which records it can see.
             </p>
 
             <HeroCtas />
