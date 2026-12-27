@@ -4,13 +4,9 @@ import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  useLayoutEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type ReactNode,
-} from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
+
+import { RESUME } from "@/lib/links";
 
 type NavItem = {
   label: string;
@@ -18,8 +14,7 @@ type NavItem = {
 };
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
+  { label: "Work", href: "/projects" },
   { label: "About", href: "/about" },
 ];
 
@@ -87,7 +82,7 @@ function NavThemeToggle(): ReactNode {
           : "Toggle theme"
       }
       aria-pressed={mounted ? isDark : undefined}
-      className="focus-ring bg-background ring-foreground/8 relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full ring-1 transition-colors"
+      className="focus-ring hover:bg-muted relative inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg transition-colors"
     >
       <span aria-hidden="true" className="relative h-4 w-4">
         <Sun
@@ -111,85 +106,48 @@ function NavThemeToggle(): ReactNode {
 
 export function Nav(): ReactNode {
   const pathname = usePathname();
-  const listRef = useRef<HTMLUListElement>(null);
-  const itemRefs = useRef<Array<HTMLLIElement | null>>([]);
-  const [pillRect, setPillRect] = useState<{
-    x: number;
-    width: number;
-  } | null>(null);
-
-  const activeIndex = NAV_ITEMS.findIndex((item) =>
-    item.href === "/"
-      ? pathname === "/"
-      : pathname === item.href || pathname.startsWith(`${item.href}/`)
-  );
-
-  useLayoutEffect(() => {
-    const list = listRef.current;
-    const activeEl = activeIndex >= 0 ? itemRefs.current[activeIndex] : null;
-    if (!list || !activeEl) return;
-    const listRect = list.getBoundingClientRect();
-    const itemRect = activeEl.getBoundingClientRect();
-    const nextRect = {
-      x: itemRect.left - listRect.left,
-      width: itemRect.width,
-    };
-    setPillRect((prev) =>
-      prev?.x === nextRect.x && prev?.width === nextRect.width ? prev : nextRect
-    );
-  }, [activeIndex, pathname]);
 
   return (
-    <nav
-      aria-label="Primary"
-      className="fixed top-6 left-1/2 z-50 -translate-x-1/2"
-    >
-      <div className="border-foreground/8 bg-background/90 flex items-center gap-1 rounded-full border p-1.5 shadow-sm backdrop-blur-xl">
-        <ul ref={listRef} className="relative flex items-center gap-1">
-          {pillRect && activeIndex >= 0 && (
-            <span
-              aria-hidden="true"
-              style={{
-                left: 0,
-                top: 0,
-                bottom: 0,
-                width: pillRect.width,
-                transform: `translateX(${pillRect.x}px)`,
-              }}
-              className="bg-foreground/5 ring-foreground/8 absolute rounded-full ring-1 transition-[transform,width] duration-300 ease-out motion-reduce:transition-none"
-            />
-          )}
-          {NAV_ITEMS.map((item, index) => {
-            const isActive = index === activeIndex;
-            return (
-              <li
-                key={item.href}
-                ref={(el) => {
-                  itemRefs.current[index] = el;
-                }}
-                className="relative"
-              >
-                <Link
-                  href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className="focus-ring relative inline-flex cursor-pointer items-center justify-center rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-300"
-                >
-                  <span
-                    className={
-                      isActive
-                        ? "text-foreground relative z-10"
-                        : "text-foreground/60 hover:text-foreground relative z-10"
-                    }
-                  >
-                    {item.label}
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+    <header className="bg-background/90 border-rule sticky top-0 z-50 border-b backdrop-blur-md">
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex h-16 w-full max-w-280 items-center gap-1 px-5 sm:px-8"
+      >
+        <Link
+          href="/"
+          aria-current={pathname === "/" ? "page" : undefined}
+          className="focus-ring mr-auto rounded-md text-[16px] font-semibold tracking-tight whitespace-nowrap"
+        >
+          Aftab Nadaf
+        </Link>
+        {NAV_ITEMS.map((item) => {
+          const isActive =
+            pathname === item.href || pathname.startsWith(`${item.href}/`);
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive ? "page" : undefined}
+              className={`focus-ring inline-flex h-10 items-center rounded-lg px-3 text-[15px] font-medium transition-colors ${
+                isActive
+                  ? "text-accent"
+                  : "text-body-copy hover:text-foreground"
+              }`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+        <a
+          href={RESUME}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="focus-ring text-body-copy hover:text-foreground inline-flex h-10 items-center rounded-lg px-3 text-[15px] font-medium transition-colors"
+        >
+          Résumé
+        </a>
         <NavThemeToggle />
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }

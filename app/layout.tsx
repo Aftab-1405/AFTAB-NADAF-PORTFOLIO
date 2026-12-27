@@ -1,29 +1,24 @@
 import { Nav } from "@/components/layout/nav";
-import { PageBackdrop } from "@/components/layout/page-backdrop";
 import { Providers } from "@/components/layout/providers";
 import { SkipToContent } from "@/components/layout/skip-to-content";
 import { baseMetadata } from "@/lib/metadata";
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const monaSans = localFont({
+  src: "./fonts/mona-sans.woff2",
+  variable: "--font-mona-sans",
+  weight: "200 900",
+  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/geist-mono.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  axes: ["opsz", "SOFT"],
+  weight: "100 900",
   display: "swap",
 });
 
@@ -31,8 +26,8 @@ export const metadata: Metadata = baseMetadata;
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f8f9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f161b" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -45,44 +40,14 @@ export default function RootLayout({
   children: ReactNode;
 }>): ReactNode {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} bg-background text-foreground min-h-screen font-sans antialiased`}
-      >
+    <html
+      lang="en"
+      className={`${monaSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="bg-background text-foreground min-h-screen font-sans antialiased">
         <Providers>
-          <div className="site-frame site-frame--top" aria-hidden="true" />
-          <div className="site-frame site-frame--left" aria-hidden="true" />
-          <div className="site-frame site-frame--right" aria-hidden="true" />
-          <svg
-            className="site-corner site-corner--top-left"
-            width="50"
-            height="50"
-            viewBox="0 0 50 50"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <path
-              d="M5.50871e-06 0C-0.00788227 37.3001 8.99616 50.0116 50 50H5.50871e-06V0Z"
-              fill="currentColor"
-            />
-          </svg>
-          <svg
-            className="site-corner site-corner--top-right"
-            width="50"
-            height="50"
-            viewBox="0 0 50 50"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <path
-              d="M5.50871e-06 0C-0.00788227 37.3001 8.99616 50.0116 50 50H5.50871e-06V0Z"
-              fill="currentColor"
-            />
-          </svg>
           <SkipToContent />
-          <PageBackdrop />
           <Nav />
           {children}
         </Providers>

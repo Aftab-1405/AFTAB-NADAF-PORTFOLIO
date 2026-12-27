@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const siteConfig = {
   name: "Aftab Nadaf",
   description:
-    "Aftab Nadaf, Associate Consultant at NuSummit Cybersecurity. AI and application security projects, web and API testing, and Python automation.",
+    "Aftab Nadaf, Associate Consultant at NuSummit Cybersecurity. Web, API and AI security testing, vulnerability assessment and Python automation.",
   url: "https://aftab-nadaf-portfolio-8dxx.vercel.app",
   ogImage: "/opengraph-image",
   creator: "Aftab Nadaf",
@@ -20,6 +20,8 @@ export const siteConfig = {
     "web and API security",
     "vulnerability assessment",
     "prompt injection testing",
+    "VA/PT",
+    "source code review",
     "Python",
     "LangGraph",
     "Moonlit",

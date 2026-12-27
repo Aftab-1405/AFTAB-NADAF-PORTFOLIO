@@ -1,101 +1,23 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
-
-type Entry = {
-  school: string;
-  degree: string;
-  period: string;
-  logoSrc: string;
-  logoDarkSrc?: string;
-};
-
-const ENTRIES: Entry[] = [
-  {
-    school: "Shivaji University, Kolhapur",
-    degree: "B.Tech, Computer Science & Engineering (CGPA: 8.30)",
-    period: "2021 – 2024",
-    logoSrc: "/images/companies/shivaji_university_logo.png",
-    logoDarkSrc: "/images/companies/shivaji_university_logo_dark.png",
-  },
-];
-
-const ROW_HEIGHT = 64;
 
 export function Education(): ReactNode {
   return (
-    <section
-      className="flex flex-col gap-3"
-      aria-labelledby="education-heading"
-    >
+    <section aria-labelledby="education-heading">
       <h2
         id="education-heading"
-        className="text-foreground text-[15px] font-semibold tracking-tight"
+        className="display text-[1.6rem] sm:text-[2rem]"
       >
         Education
       </h2>
-      <div className="border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative rounded-4xl border p-2 sm:p-4">
-        <ul className="flex flex-col gap-2">
-          {ENTRIES.map((entry) => (
-            <li
-              key={`${entry.school}-${entry.period}`}
-              className="bg-background border-foreground/5 flex items-center gap-4 rounded-3xl border p-2"
-              style={{ minHeight: ROW_HEIGHT }}
-            >
-              <SchoolLogo entry={entry} />
-              <div className="flex min-w-0 flex-col">
-                <span className="text-foreground text-[17px] font-semibold tracking-tight sm:text-[18px]">
-                  {entry.school}
-                </span>
-                <span className="text-body-copy mt-0.5 text-[14px] tracking-tight sm:text-[15px]">
-                  {entry.degree}
-                  <span className="text-foreground/30 mx-2">•</span>
-                  <span className="text-muted-copy">{entry.period}</span>
-                </span>
-              </div>
-            </li>
-          ))}
-        </ul>
+      <div className="border-rule mt-6 grid gap-x-12 gap-y-2 border-y py-6 md:grid-cols-[18rem_1fr]">
+        <h3 className="text-[17px] font-semibold">Shivaji University</h3>
+        <p className="text-body-copy text-[17px] leading-[1.55]">
+          B.Tech in Computer Science &amp; Engineering, CGPA 8.30/10
+          <span className="text-muted-copy block text-[15px]">
+            Kolhapur, 2021 – 2024
+          </span>
+        </p>
       </div>
     </section>
-  );
-}
-
-function SchoolLogo({ entry }: { entry: Entry }): ReactNode {
-  return (
-    <span
-      className="border-foreground/15 bg-foreground/5 dark:bg-foreground/10 inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden border"
-      aria-hidden="true"
-      style={{ borderRadius: 14 }}
-    >
-      {entry.logoDarkSrc ? (
-        <>
-          <Image
-            src={entry.logoSrc}
-            alt=""
-            width={40}
-            height={40}
-            className="h-10 w-10 object-contain dark:hidden"
-            draggable={false}
-          />
-          <Image
-            src={entry.logoDarkSrc}
-            alt=""
-            width={40}
-            height={40}
-            className="hidden h-10 w-10 object-contain dark:block"
-            draggable={false}
-          />
-        </>
-      ) : (
-        <Image
-          src={entry.logoSrc}
-          alt=""
-          width={40}
-          height={40}
-          className="h-10 w-10 object-contain"
-          draggable={false}
-        />
-      )}
-    </span>
   );
 }
