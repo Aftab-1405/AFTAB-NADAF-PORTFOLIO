@@ -35,7 +35,7 @@ Before pushing: `npm run typecheck && npm run lint && npm run build`
 | Moonlit and Omicron sections | `components/projects/featured-work.tsx`       |
 | Access-gate demo             | `components/moonlit/access-gates.tsx`         |
 | Moonlit findings             | `FINDINGS` in `app/projects/moonlit/page.tsx` |
-| Other projects               | `components/projects/project-list.tsx`        |
+| Other projects               | `components/projects/projects.tsx`            |
 | Experience, tools, education | `components/about/`                           |
 | Colours and type             | `app/globals.css`                             |
 
@@ -43,10 +43,10 @@ Publish a Moonlit finding only after it is fixed and has a passing regression te
 
 ## Design
 
-- **Colour:** cool grey background, ink text and one petrol accent. Green and red appear only for allowed and refused.
-- **Type:** Mona Sans for everything, using its width axis for headings. Geist Mono for evidence values.
+- **Colour:** neutral base with one blue accent. Green and red appear only for allowed and refused.
+- **Type:** Geist for headlines and text, Geist Mono for labels.
 - **Fonts are self-hosted** in `app/fonts` under the SIL Open Font License, so builds don't depend on Google Fonts.
-- **Motion:** gate arms and the theme switch only. Both respect `prefers-reduced-motion`.
+- **Motion:** gate arms, card hovers, the skills strip and the theme reveal. All respect `prefers-reduced-motion`.
 
 ## License
 

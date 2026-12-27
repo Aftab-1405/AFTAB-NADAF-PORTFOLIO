@@ -8,21 +8,20 @@ export function MoonlitFeature(): ReactNode {
   return (
     <section
       aria-labelledby="moonlit-heading"
-      className="mx-auto w-full max-w-280 px-5 py-12 sm:px-8 sm:py-16"
+      className="mx-auto w-full max-w-275 px-6 py-12 sm:px-10 sm:py-16"
     >
       <div className="mb-9 grid gap-x-14 gap-y-4 md:grid-cols-2 md:items-end">
         <h2
           id="moonlit-heading"
-          className="display text-[2rem] sm:text-[2.5rem]"
+          className="display text-[2.5rem] md:text-[3.25rem]"
         >
-          Moonlit lets you ask a database questions. Not every request should
-          reach it.
+          Try to get past Moonlit.
         </h2>
         <div>
           <p className="text-body-copy max-w-[58ch] text-[17px] leading-[1.6]">
-            I built this AI database agent on my own, then ran a VA/PT against
-            it: web, API, source code and the agent itself. Send it a request
-            and see where it stops.
+            Moonlit lets people ask a database questions in plain language. The
+            agent can propose a query, but the app decides whether it runs. Pick
+            a request and see where it stops.
           </p>
           <Link
             href="/projects/moonlit"
@@ -45,15 +44,14 @@ export function OmicronFeature(): ReactNode {
   return (
     <section
       aria-labelledby="omicron-heading"
-      className="mx-auto grid w-full max-w-280 gap-x-14 gap-y-9 px-5 py-12 sm:px-8 sm:py-16 md:grid-cols-2 md:items-center"
+      className="mx-auto grid w-full max-w-275 gap-x-14 gap-y-9 px-6 py-12 sm:px-10 sm:py-16 md:grid-cols-2 md:items-center"
     >
       <div>
         <h2
           id="omicron-heading"
-          className="display text-[2rem] sm:text-[2.5rem]"
+          className="display text-[2.5rem] md:text-[3.25rem]"
         >
-          Omicron checks the evidence. When it can&rsquo;t tell, it asks a
-          person.
+          When Omicron can&rsquo;t tell, it asks a person.
         </h2>
         <p className="text-body-copy mt-5 max-w-[56ch] text-[17px] leading-[1.6]">
           Checking security controls by hand used to take hours, so I built

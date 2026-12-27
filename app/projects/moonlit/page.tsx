@@ -3,6 +3,7 @@ import { AccessGates } from "@/components/moonlit/access-gates";
 import { MOONLIT_REPO } from "@/lib/links";
 import { createMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
+import Image from "next/image";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = createMetadata({
@@ -78,8 +79,8 @@ export default function MoonlitCaseStudy(): ReactNode {
   return (
     <>
       <main id="main-content">
-        <header className="mx-auto w-full max-w-280 px-5 pt-14 pb-12 sm:px-8 sm:pt-20 sm:pb-16">
-          <h1 className="display max-w-[18ch] text-[2.6rem] sm:text-[3.4rem] lg:text-[4rem]">
+        <header className="mx-auto w-full max-w-275 px-6 pt-32 pb-12 sm:px-10 sm:pt-40 sm:pb-16">
+          <h1 className="display max-w-[18ch] text-[3.15rem] sm:text-[4rem] lg:text-[4.65rem]">
             I built Moonlit, then tried to break it.
           </h1>
           <div className="text-body-copy mt-6 max-w-[62ch] space-y-4 text-[18px] leading-[1.6]">
@@ -102,26 +103,40 @@ export default function MoonlitCaseStudy(): ReactNode {
           >
             View the code on GitHub
           </a>
+          <div className="border-rule relative mt-12 aspect-[3/2] overflow-hidden rounded-4xl border bg-[#02040d] p-2 shadow-sm sm:mt-16">
+            <div className="relative h-full w-full overflow-hidden rounded-[1.6rem]">
+              <Image
+                src="/images/projects/moonlit-ai-agent-project.webp"
+                alt="Moonlit AI Agent project cover"
+                fill
+                priority
+                sizes="(max-width: 1150px) 100vw, 1100px"
+                className="object-cover"
+              />
+            </div>
+          </div>
         </header>
 
         <section
           aria-labelledby="scope-heading"
-          className="mx-auto w-full max-w-280 px-5 pb-14 sm:px-8 sm:pb-20"
+          className="mx-auto w-full max-w-275 px-6 pb-14 sm:px-10 sm:pb-20"
         >
           <h2
             id="scope-heading"
-            className="display text-[1.6rem] sm:text-[2rem]"
+            className="display text-[2.25rem] sm:text-[2.75rem]"
           >
             What I tested
           </h2>
-          <dl className="border-rule divide-rule mt-6 divide-y border-y">
+          <dl className="mt-7 grid gap-4 md:grid-cols-3">
             {SCOPE.map((item) => (
               <div
                 key={item.layer}
-                className="grid gap-x-8 gap-y-1 py-5 md:grid-cols-[15rem_1fr]"
+                className="bg-surface border-rule rounded-3xl border p-6 shadow-sm"
               >
-                <dt className="text-[18px] font-semibold">{item.layer}</dt>
-                <dd className="text-body-copy text-[17px] leading-[1.55]">
+                <dt className="font-display text-[1.45rem] font-semibold tracking-tight">
+                  {item.layer}
+                </dt>
+                <dd className="text-body-copy mt-2 text-[16px] leading-[1.55]">
                   {item.detail}
                 </dd>
               </div>
@@ -131,11 +146,11 @@ export default function MoonlitCaseStudy(): ReactNode {
 
         <section
           aria-labelledby="gates-heading"
-          className="mx-auto w-full max-w-280 px-5 pb-14 sm:px-8 sm:pb-20"
+          className="mx-auto w-full max-w-275 px-6 pb-14 sm:px-10 sm:pb-20"
         >
           <h2
             id="gates-heading"
-            className="display text-[1.6rem] sm:text-[2rem]"
+            className="display text-[2.25rem] sm:text-[2.75rem]"
           >
             How a request gets through
           </h2>
@@ -152,11 +167,11 @@ export default function MoonlitCaseStudy(): ReactNode {
 
         <section
           aria-labelledby="findings-heading"
-          className="mx-auto w-full max-w-280 px-5 pb-8 sm:px-8"
+          className="mx-auto w-full max-w-275 px-6 pb-8 sm:px-10"
         >
           <h2
             id="findings-heading"
-            className="display text-[1.6rem] sm:text-[2rem]"
+            className="display text-[2.25rem] sm:text-[2.75rem]"
           >
             Found, fixed and covered by tests
           </h2>
@@ -164,14 +179,14 @@ export default function MoonlitCaseStudy(): ReactNode {
             Five of the problems I fixed. Each one now has regression tests you
             can read. All of them passed on 27 December 2026.
           </p>
-          <ul className="mt-8">
+          <ul className="mt-8 grid gap-4">
             {FINDINGS.map((finding) => (
               <li
                 key={finding.title}
-                className="border-rule grid gap-x-12 gap-y-4 border-t py-8 md:grid-cols-[1fr_1.35fr]"
+                className="bg-surface border-rule grid gap-x-10 gap-y-4 rounded-3xl border p-6 shadow-sm sm:p-8 md:grid-cols-[1fr_1.35fr]"
               >
                 <div>
-                  <h3 className="max-w-[24ch] text-[1.3rem] leading-[1.25] font-semibold tracking-tight text-balance">
+                  <h3 className="font-display max-w-[24ch] text-[1.55rem] leading-[1.15] font-semibold tracking-tight text-balance">
                     {finding.title}
                   </h3>
                   <a
@@ -195,13 +210,14 @@ export default function MoonlitCaseStudy(): ReactNode {
               </li>
             ))}
           </ul>
-          <p className="border-rule text-body-copy max-w-none border-t pt-7 text-[17px] leading-[1.6]">
+          <p className="text-body-copy mt-7 text-[17px] leading-[1.6]">
             I publish a finding only after it&rsquo;s fixed. These tests cover
             the application code; they don&rsquo;t certify a live deployment.
           </p>
         </section>
+        <ContactCard />
+        <div className="h-12 sm:h-16" />
       </main>
-      <ContactCard />
     </>
   );
 }

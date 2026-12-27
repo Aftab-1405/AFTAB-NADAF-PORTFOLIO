@@ -4,8 +4,8 @@
   "description": "Aftab Nadaf’s AI and application security portfolio.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f161b",
-  "theme_color": "#14607C",
+  "background_color": "#0a0a0a",
+  "theme_color": "#1463FF",
   "icons": [
     {
       "src": "/icon.svg",

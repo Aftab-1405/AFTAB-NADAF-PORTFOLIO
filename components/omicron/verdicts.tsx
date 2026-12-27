@@ -24,7 +24,7 @@ const ROWS = [
 export function Verdicts(): ReactNode {
   return (
     <figure>
-      <div className="bg-surface border-rule overflow-hidden rounded-xl border">
+      <div className="bg-surface border-rule overflow-hidden rounded-4xl border shadow-sm">
         <ul className="divide-rule divide-y">
           {ROWS.map((row) => (
             <li

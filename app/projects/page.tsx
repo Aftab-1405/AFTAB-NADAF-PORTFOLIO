@@ -1,47 +1,41 @@
 import { ContactCard } from "@/components/contact/contact-card";
-import {
-  MoonlitFeature,
-  OmicronFeature,
-} from "@/components/projects/featured-work";
-import { ProjectList } from "@/components/projects/project-list";
+import { OmicronFeature } from "@/components/projects/featured-work";
+import { Projects } from "@/components/projects/projects";
 import { createMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = createMetadata({
-  title: "Work",
+  title: "Projects",
   description:
-    "Aftab Nadaf’s work: the Moonlit security assessment, Omicron for configuration checks, and earlier API and test automation projects.",
+    "Explore Aftab Nadaf’s security projects, including Moonlit’s read-only SQL tools, isolated retrieval and a journal API with per-user access controls.",
   path: "/projects",
 });
 
 export default function ProjectsPage(): ReactNode {
   return (
-    <>
-      <main id="main-content">
-        <header className="mx-auto w-full max-w-280 px-5 pt-14 pb-4 sm:px-8 sm:pt-20">
-          <h1 className="display text-[2.6rem] sm:text-[3.4rem]">Work</h1>
-          <p className="text-body-copy mt-4 max-w-[56ch] text-[18px] leading-[1.6]">
-            Two security projects in depth, then the APIs and test frameworks
-            that came before them.
+    <main id="main-content" className="flex flex-1 flex-col">
+      <section className="mx-auto w-full max-w-275 px-6 pt-36 pb-14 sm:px-10 sm:pt-44 sm:pb-20">
+        <div className="grid gap-5 md:grid-cols-[1fr_0.8fr] md:items-end">
+          <div>
+            <p className="text-accent font-mono text-[12px] font-semibold tracking-[0.18em] uppercase">
+              Projects · 2025–2026
+            </p>
+            <h1 className="text-foreground font-display mt-3 max-w-[11ch] text-[3.15rem] leading-[0.98] font-medium tracking-[-0.04em] sm:text-[4rem] lg:text-[4.65rem]">
+              Security in practice.
+            </h1>
+          </div>
+          <p className="text-body-copy max-w-[39ch] text-[18px] leading-[1.55] tracking-tight md:justify-self-end md:text-[20px]">
+            From a database agent to a private journal, these projects explore
+            what each user can read, change and share.
           </p>
-        </header>
-        <MoonlitFeature />
-        <OmicronFeature />
-        <section
-          aria-labelledby="more-heading"
-          className="mx-auto w-full max-w-280 px-5 py-14 sm:px-8 sm:py-20"
-        >
-          <h2
-            id="more-heading"
-            className="display mb-8 text-[1.6rem] sm:text-[2rem]"
-          >
-            Earlier projects
-          </h2>
-          <ProjectList />
-        </section>
-      </main>
+        </div>
+      </section>
+      <Projects />
+      <div className="h-10" />
+      <OmicronFeature />
       <ContactCard />
-    </>
+      <div className="h-12 sm:h-16" />
+    </main>
   );
 }

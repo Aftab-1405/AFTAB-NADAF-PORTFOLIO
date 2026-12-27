@@ -72,17 +72,17 @@ export function AccessGates(): ReactNode {
   const reachesDatabase = selected.stoppedAt === null;
 
   return (
-    <div className="bg-surface border-rule overflow-hidden rounded-xl border">
-      <div className="grid lg:grid-cols-[17rem_1fr]">
-        <fieldset className="border-rule border-b p-4 sm:p-5 lg:border-r lg:border-b-0">
+    <div className="bg-surface border-rule overflow-hidden rounded-4xl border shadow-sm">
+      <div className="grid lg:grid-cols-[18.5rem_1fr]">
+        <fieldset className="border-rule bg-foreground/[0.02] border-b p-4 sm:p-5 lg:border-r lg:border-b-0">
           <legend className="sr-only">Choose a request to send</legend>
           <div className="grid gap-1 sm:grid-cols-2 lg:grid-cols-1">
             {REQUESTS.map((request) => (
               <label
                 key={request.id}
-                className={`has-focus-visible:outline-ring flex min-h-11 cursor-pointer items-center rounded-lg px-3 py-2 text-[16px] font-medium transition-colors has-focus-visible:outline-2 ${
+                className={`has-focus-visible:outline-ring flex min-h-11 cursor-pointer items-center rounded-xl px-4 py-2 text-[16px] font-medium transition-colors has-focus-visible:outline-2 ${
                   request.id === selected.id
-                    ? "bg-accent-soft text-foreground"
+                    ? "bg-accent-soft text-accent"
                     : "text-body-copy hover:bg-muted"
                 }`}
               >
@@ -100,7 +100,7 @@ export function AccessGates(): ReactNode {
           </div>
         </fieldset>
 
-        <div className="flex flex-col p-5 sm:p-7 sm:pt-12">
+        <div className="flex flex-col p-5 pt-9 sm:p-7 sm:pt-12">
           <ol className="grid gap-7 sm:grid-cols-4 sm:gap-4">
             {GATES.map((gate, index) => (
               <Gate
